@@ -456,6 +456,7 @@
 ## Session 11: Cloudflare, domain and pre-launch checklist
 
 **Note (2026-11-30):** The target is Cloudflare Pages (free plan) for `kishanhirani.in`, connected to `main` with auto deploys; the Pages project is first connected in Session 2B. Read the current Pages docs before each dashboard step and ignore the Workers build and Custom Domain wording below where it conflicts.
+**Progress (2026-11-30):** Kishan already added `kishanhirani.in` to Cloudflare (Free plan, nameservers `gene.ns.cloudflare.com` and `isaac.ns.cloudflare.com`, SSL/TLS on) before this session. A read-only lookup the same day showed A and AAAA records but no MX or TXT records, so the MX item below must be confirmed with Kishan. The remaining dashboard steps are in `CLOUDFLARE_STEPS.txt` at the repo root.
 **Goal:** The site is live over HTTPS on the custom domain after Kishan's answers to the pre-launch questions.
 **Files changed:**
 - `wrangler.jsonc` (domain), possibly `public/screens/*` if Kishan approves swapped screenshots
