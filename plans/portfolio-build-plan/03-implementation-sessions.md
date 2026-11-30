@@ -238,15 +238,32 @@
 ### Verification
 
 **`Numbers` and `Ticker`**
-- [ ] Four numbers and labels match `content.md`; 2x2 layout below 1100
-- [ ] Ticker animation duration is 60s, directions are opposite, hover pauses; reduced motion shows a static list with no duplicates
+- [x] Four numbers and labels match `content.md`; 2x2 layout below 1100
+- [x] Ticker animation duration is 60s, directions are opposite, hover pauses; reduced motion shows a static list with no duplicates
 
 **`ProjectPanel`**
-- [ ] Panels pin at 76, 88, 100, 112 px on desktop and are `position: relative` at 390
-- [ ] A panel taller than the viewport scrolls fully before pinning (asserted with a short viewport)
-- [ ] Map Ranking tabs switch between `web-checkin`, `web-heatmap`, `web-apps`; default is `web-checkin`
-- [ ] Calendar Budget store links use the exact URLs from `content.md` and open safely (`rel="noopener"`)
-- [ ] Phone screenshot rows are horizontal snap strips at 390
+- [x] Panels pin at 76, 88, 100, 112 px on desktop and are `position: relative` at 390
+- [x] A panel taller than the viewport scrolls fully before pinning (asserted with a short viewport)
+- [x] Map Ranking tabs switch between `web-checkin`, `web-heatmap`, `web-apps`; default is `web-checkin`
+- [x] Calendar Budget store links use the exact URLs from `content.md` and open safely (`rel="noopener"`)
+- [x] Phone screenshot rows are horizontal snap strips at 390
+
+**Exception (2026-11-30, Kishan asked to do it in this session, not Session 6: nav like `Kishan Hirani Portfolio The Route Map.html`)**
+- [x] Nav legend matches the reference: one continuous 4px ink bar behind 20px colour dots (3px ink border, 3px white ring); the open item is a coloured pill showing its full name (3px ink border, white ring, text white on cobalt and magenta, ink on the rest); every other item is only its dot, with its name in a tooltip on hover and keyboard focus and in the DOM; targets stay 44px; no horizontal overflow at any width from 320 to 1920 with any item open
+- [x] The open pill follows the page: with a minimal `useScrollSpy` (IntersectionObserver), scrolling to each panel sets `aria-current` on exactly one legend link and its pill opens; above the first panel none is open
+
+### Session notes (2026-11-30)
+
+- New files: `Numbers`, `Ticker`, `ProjectPanel` (shell plus shared `ProjectIntro`, `FactList`, `FactGrid`, `ShotRow`, `PanelCell`), `ProjectPanels`, four variants in `src/components/panels/` (`MapRankingPanel`, `LvlUpPanel`, `MammaPanel`, `BudgetPanel`), `hooks/useStickyTop.ts`, `hooks/useScrollSpy.ts`. Edited: `App.tsx`, `Badge.tsx` (accepts `white` and `ink`), `BrowserFrame.module.css` (tab focus rule made more specific so the white ring wins inside panels), `data/projects.ts` (`projectById`), `data/types.ts` and `data/nav.ts` (`textOn` per nav item), `Nav.tsx`, `Nav.module.css`.
+- Pinning: `useStickyTop` sets a `--pin-top` custom property to `min(N, innerHeight - panelHeight)` (updated by `ResizeObserver` and on resize); CSS reads `top: var(--pin-top, 76px)` and the phone media query switches the panel to `position: relative; top: auto`, so no `!important` is needed.
+- Measured panel heights at 1440: Map Ranking 2309, LVL UP 780, Mamma 1197, Calendar Budget 780. Map Ranking is taller than any real viewport, so it scrolls fully and pins with its bottom at the viewport edge, as the reference script does. The fourth panel is the last child of the sticky parent, so it has no sticky range; its computed `top` is 112 and it simply scrolls in over the stack (same as the reference).
+- Title sizes use `vw` clamps instead of the reference's `cqw`, which avoids a layout container; values match at 1440.
+- LVL UP and Calendar Budget put the text first in the DOM and place the columns with grid, so reading order is heading first at every width (the reference puts the LVL UP screenshots first in the DOM).
+- The route rails and station dots on the panels are not drawn here; Session 6 owns the route line. The Numbers dots on the horizontal cobalt line are done.
+- Ticker duplicates are only rendered when reduced motion is off, so the reduced-motion list is a real static list of 17 items per band.
+- Nav exception (Kishan, from the reference file): one 4px ink bar behind 20px dots, the open item is a coloured pill with its full name, other items show their name in an ink tooltip on hover and keyboard focus. The old "labels from 1360" tiers are gone. The legend is hidden below 720px (it overflowed at 680 and 700 with Mamma Healthcare open); the Session 3 rule that hid it below 680 is replaced.
+- Checks run: `npm run typecheck`, `lint`, `test` (36 passed) and `build` exit 0; Playwright suite of 48 assertions (numbers at 3 widths, ticker, pinning, short viewport, phone strips, tabs, store links, copy, lightbox, no horizontal scroll at 1440, 810, 390, 320); nav suite of 34 assertions (structure, AA contrast of all six pills, fit at 27 widths with each item open, 44px targets, hover and focus tooltip, scroll-spy, reduced motion); both store URLs return 200 to read-only `curl -I`; scans found no em dashes or emojis in `src/`.
+- Not done here, moved to Session 5 item 9: the richer Map Ranking showcases (Reviews, Widgets, Project gallery). The raw captures in `design-reference/` must be cropped and masked first and must never be committed.
 
 ---
 
@@ -273,6 +290,11 @@
    - WhatsApp: a `wa.me` link needs the phone number in the page, which `CLAUDE.md` forbids ("No phone number anywhere, including metadata"). Kishan gave the number in chat on 2026-11-30; it is deliberately not written in the repo until he confirms the rule may be relaxed for this one link. If he declines, drop WhatsApp.
    - Every link has a visible text label (colour is never the only signal), a 44px target, a visible focus ring and an accessible name. The `docs/content.md` rule "only facts from content.md" is relaxed for these handles because Kishan supplied them directly. Add them to `docs/content.md` in the same session so the doc stays the source of truth.
    - Update the phone-number test in `src/data/content.test.ts` so it allows exactly the one approved WhatsApp pattern and nothing else (if approved).
+9. Added 2026-11-30 at Kishan's request (conflict intake from Session 4's chat): richer Map Ranking dashboard showcases. Kishan added raw captures to `design-reference/` (`Screenshot 2026-11-30 at 4.04.33 PM.png` Reviews page, `... 4.06.55 PM.png` Widgets list, `... 4.07.03 PM.png` Project gallery widget editor; `... 4.00.01 PM.png` is only the nav reference). Add them as new tabs in the existing Map Ranking `BrowserFrame` (after "CRM apps"): "Reviews", "Widgets", "Project gallery". Rules:
+   - The raw PNGs are never committed or served. They hold browser chrome (tab bar, bookmarks, a `stagedashboard` URL, a screenshot notification popover), an account email, real reviewer names and review text, the agency name and street address, and personal photos in the gallery. Make cropped and masked copies (dashboard area only, no browser chrome, no email, reviewer names and avatars blurred or replaced, gallery photos replaced by neutral placeholders or removed) as JPGs in `public/screens/` (`web-reviews.jpg`, `web-widgets.jpg`, `web-gallery.jpg`) with the same width and height attributes pattern as the other web screens. Keep the raw files untracked and out of `git add` (`design-reference/Screenshot*.png` and the `Kishan Hirani Portfolio The Route Map.html` export were already added to `.gitignore` on 2026-11-30).
+   - Tab names and alt text are typed in `src/data/projects.ts` and `docs/content.md` in the same session. Alt text describes the screen only: no personal names, no email, no invented numbers or ratings in the copy.
+   - The Map Ranking panel keeps `web-checkin` as the default tab and the screen keeps the 1284:838 frame, showing the whole image from the top; the tab bar must still fit without horizontal scroll at 390 (wrap or scroll within the bar).
+   - Client permission for the agency name, address and review content is added to the Session 11 pre-launch questions.
 
 ### How the agent verifies
 
@@ -297,6 +319,11 @@
 - [ ] GitHub link `href` equals `https://github.com/kishanhirani`, has `target="_blank"` and `rel="noopener noreferrer"`, and a read-only HEAD request returns 200
 - [ ] LinkedIn link `href` equals `https://www.linkedin.com/in/kishan-hirani-8a9b78334`, has `target="_blank"` and `rel="noopener noreferrer"` (LinkedIn blocks bots, so a HEAD check is not used)
 - [ ] **(Kishan)** Opens the LinkedIn link from the deployed or local page and confirms it lands on his own profile
+
+**Map Ranking showcases (added 2026-11-30)**
+- [ ] No file named `Screenshot*.png` is tracked by git or present in `dist/`, and `public/screens/` contains the three new cropped JPGs besides the original 16 (19 files)
+- [ ] Each new JPG is checked by eye in a screenshot and by OCR or pixel review: no browser chrome, no email address, no reviewer names or personal photos; the agency name and street address are only kept if Kishan approves in Session 11 (otherwise masked)
+- [ ] Map Ranking browser frame has six tabs in order New check-in, Rank heatmap, CRM apps, Reviews, Widgets, Project gallery; clicking each switches the `src`, the default is still `web-checkin`, every `img` has numeric width and height, and the tab bar causes no horizontal scroll at 1440, 810, 390 and 320
 - [ ] Discord shows the handle `nemetonxd` as plain text with a working Copy button (Playwright reads the clipboard after a click) and no link
 - [ ] Every contact link has a visible text label, a height of at least 44px and a visible focus ring, and the row wraps without horizontal scroll at 1440, 810, 390 and 320
 
@@ -311,6 +338,7 @@
 
 ### Changes
 
+0. Note (2026-11-30): a minimal `src/hooks/useScrollSpy.ts` (IntersectionObserver on a mid-screen line, latest section wins) already exists from Session 4's nav exception and drives the nav pill. This session extends it (hash updates with `history.replaceState`, direct hash landing) instead of creating it.
 1. Measure each section's station position and the section boundaries with `ResizeObserver`, re-measure on font load and resize.
 2. Build one SVG path: terminus dot at the hero right, runs left, rounds the corner, goes down the left rail, bends 45 degrees (24px shift, straight on phone) at each section, changes color per section, turns right into the contact button. Casing is a white stroke 5px wider than the line (3px phone); width 12px (8 phone).
 3. Draw with scroll using `stroke-dashoffset`; initial page-load draw (1.1s) for the start line; reduced motion shows the line fully drawn.

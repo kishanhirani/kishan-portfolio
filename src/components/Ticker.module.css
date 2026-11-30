@@ -1,0 +1,88 @@
+.ticker {
+  position: relative;
+  overflow: hidden;
+  padding: 56px 0 72px;
+  background: var(--daylight);
+}
+
+.bands {
+  position: relative;
+  z-index: 2;
+}
+
+.band {
+  width: 110%;
+  margin-left: -5%;
+  padding: 18px 0;
+  overflow: hidden;
+}
+
+.ink {
+  background: var(--ink);
+  color: var(--white);
+  transform: rotate(-2.5deg);
+}
+
+.yellow {
+  margin-top: -8px;
+  background: var(--yellow);
+  color: var(--ink);
+  transform: rotate(1.5deg);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: slide 60s linear infinite;
+}
+
+.reverse .track {
+  animation-direction: reverse;
+}
+
+.band:hover .track {
+  animation-play-state: paused;
+}
+
+.track li {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding-right: 28px;
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.track li::after {
+  content: '';
+  width: 16px;
+  height: 16px;
+  border: 5px solid currentcolor;
+  border-radius: 50%;
+}
+
+@keyframes slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 599px) {
+  .track li {
+    font-size: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: auto;
+    animation: none;
+  }
+}

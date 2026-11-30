@@ -3,7 +3,7 @@ import type { LineColor, TextOn } from '../data/types.ts'
 import styles from './Badge.module.css'
 
 interface BadgeProps {
-  color: LineColor
+  color: LineColor | 'white' | 'ink'
   textOn: TextOn
   outlined?: boolean
   children: ReactNode

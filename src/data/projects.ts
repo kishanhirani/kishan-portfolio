@@ -1,4 +1,4 @@
-import type { HeroPhone, Project, Screen, Shot, WebTab } from './types.ts'
+import type { HeroPhone, Project, ProjectId, Screen, Shot, WebTab } from './types.ts'
 
 const phoneScreen = (id: string, alt: string, height: number): Screen => ({
   id,
@@ -195,3 +195,9 @@ export const heroPhones: HeroPhone[] = [
     screen: phoneScreen('cb-calendar', 'Calendar Budget app, month view', 1298),
   },
 ]
+
+export function projectById(id: ProjectId): Project {
+  const project = projects.find((item) => item.id === id)
+  if (!project) throw new Error(`Unknown project: ${id}`)
+  return project
+}

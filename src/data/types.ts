@@ -75,6 +75,7 @@ export interface NavItem {
   label: string
   href: string
   colorToken: LineColor
+  textOn: TextOn
 }
 
 export interface NumberStat {

@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { meta } from '../data/content.ts'
 import { navItems } from '../data/nav.ts'
 import { Button } from './Button.tsx'
@@ -15,21 +16,28 @@ export function Nav({ activeId }: NavProps) {
           {meta.name}
         </a>
         <ul className={styles.legend}>
-          {navItems.map((item) => (
-            <li key={item.id}>
-              <a
-                className={styles.leg}
-                href={item.href}
-                title={item.label}
-                aria-current={item.id === activeId ? 'true' : undefined}
-              >
-                <span className={styles.dot} aria-hidden="true" style={{ background: `var(--${item.colorToken})` }} />
-                <span className={styles.label} data-label={item.label}>
-                  {item.label}
-                </span>
-              </a>
-            </li>
-          ))}
+          {navItems.map((item) => {
+            const open = item.id === activeId
+            const colors = {
+              '--c': `var(--${item.colorToken})`,
+              '--fg': item.textOn === 'white' ? 'var(--white)' : 'var(--ink)',
+            } as CSSProperties
+
+            return (
+              <li key={item.id}>
+                <a
+                  className={styles.leg}
+                  href={item.href}
+                  style={colors}
+                  data-open={open}
+                  aria-current={open ? 'true' : undefined}
+                >
+                  <i aria-hidden="true" />
+                  <span>{item.label}</span>
+                </a>
+              </li>
+            )
+          })}
         </ul>
         <div className={styles.cta}>
           <Button href={meta.mailto} size="sm">
