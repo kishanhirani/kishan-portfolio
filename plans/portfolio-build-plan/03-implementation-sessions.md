@@ -83,6 +83,7 @@
 6. `Button` (hover lift 3px, press returns, 3px focus ring) and `Badge`.
 7. `useReducedMotion` hook reading `prefers-reduced-motion`.
 8. Vitest tests: LVL UP and Calendar Budget never produce "built from scratch"; no em dash or emoji in any data string; email string and role match the doc.
+9. Publish the repo as a **public** GitHub repository `kishanhirani/kishan-portfolio` under the `kishanhirani` account (not `hiren-07`; this supersedes the private visibility in Session 10). Ask Kishan to confirm the first push, repo name and public visibility before anything is created or pushed. Do not use the VS Code publish button, which is signed in as `hiren-07`; use the SSH alias `git@github-kishanhirani:kishanhirani/kishan-portfolio.git`.
 
 ### How the agent verifies
 
@@ -103,6 +104,11 @@
 **`PhoneFrame` and `BrowserFrame`**
 - [ ] Every rendered `img` has numeric `width` and `height` attributes
 - [ ] Browser tabs expose `aria-pressed` and switching changes the screen `src`
+
+**Public repo under kishanhirani**
+- [ ] `ssh -T git@github-kishanhirani` greets `kishanhirani`, and `origin` uses `github-kishanhirani` with owner `kishanhirani`
+- [ ] `git ls-remote origin` shows `refs/heads/main` equal to local `HEAD`, and every commit author is `kishanhirani`
+- [ ] **(Kishan)** `https://github.com/kishanhirani/kishan-portfolio` opened while signed in as `kishanhirani` shows the repo as Public with the files, and no `hiren-07` repo was created
 
 ---
 
