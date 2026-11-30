@@ -93,17 +93,17 @@
 ### Verification
 
 **`src/data/*`: content**
-- [ ] Vitest passes: no em dash, no emoji, no phone pattern in any data string
-- [ ] Vitest passes: `builtFromScratch` is true only for Map Ranking and Mamma Healthcare
-- [ ] Project facts, captions and badges match `content.md` exactly (spot-checked by test for every project)
+- [x] Vitest passes: no em dash, no emoji, no phone pattern in any data string
+- [x] Vitest passes: `builtFromScratch` is true only for Map Ranking and Mamma Healthcare
+- [x] Project facts, captions and badges match `content.md` exactly (spot-checked by test for every project)
 
 **`src/components/Lightbox.tsx`**
-- [ ] Opens on click, closes on Escape, and focus returns to the opener (Playwright)
-- [ ] Dialog has an accessible name and the image keeps its alt text
+- [x] Opens on click, closes on Escape, and focus returns to the opener (Playwright)
+- [x] Dialog has an accessible name and the image keeps its alt text
 
 **`PhoneFrame` and `BrowserFrame`**
-- [ ] Every rendered `img` has numeric `width` and `height` attributes
-- [ ] Browser tabs expose `aria-pressed` and switching changes the screen `src`
+- [x] Every rendered `img` has numeric `width` and `height` attributes
+- [x] Browser tabs expose `aria-pressed` and switching changes the screen `src`
 
 **Public repo under kishanhirani**
 - [ ] `ssh -T git@github-kishanhirani` greets `kishanhirani`, and `origin` uses `github-kishanhirani` with owner `kishanhirani`

@@ -1,0 +1,41 @@
+.dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: var(--space-5);
+  max-width: min(96vw, 1400px);
+  max-height: 96vh;
+  border: 0;
+  border-radius: var(--radius-card);
+  background: var(--white);
+  color: var(--ink);
+  overflow: auto;
+}
+
+.dialog::backdrop {
+  background: rgb(16 20 66 / 0.82);
+}
+
+.image {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(96vh - 128px);
+  margin-inline: auto;
+}
+
+.close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  margin: var(--space-4) auto 0;
+  padding: 0 var(--space-5);
+  border: 3px solid var(--ink);
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: var(--white);
+  font: 600 16px var(--font-body);
+  cursor: pointer;
+}
