@@ -483,7 +483,7 @@
 - [ ] A push to `main` triggers a build that succeeds
 
 **Domain**
-- [ ] **(Kishan)** Confirms existing DNS records (including MX) were copied before nameservers changed
+- [x] **(Kishan)** Confirms existing DNS records (including MX) were copied before nameservers changed (Kishan's screenshot 2026-11-30 shows the zone holds `A kishanhirani.in -> 2.57.91.91` and `CNAME www -> kishanhirani.in`, both proxied; Kishan confirmed no email is used on this domain, so no MX records are needed)
 - [ ] The custom domain returns 200 over HTTPS, `http://` redirects to HTTPS and `www` redirects to the main domain
 - [ ] Live Lighthouse mobile is 95 or higher in all four categories
 
