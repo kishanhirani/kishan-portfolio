@@ -140,17 +140,26 @@
 ### Verification
 
 **Skeleton on `main`**
-- [ ] A clean clone of `main` runs `npm ci && npm run build` with exit 0 under the Node version in `.nvmrc`
-- [ ] `dist/index.html` renders an h1 "Kishan Hirani" and the text "Coming soon" (Playwright), with no console errors
-- [ ] `dist/` has no `screens/` directory, no server runtime files and no phone number or secret pattern
-- [ ] `.nvmrc` and `package-lock.json` are tracked on `main`
+- [x] A clean clone of `main` runs `npm ci && npm run build` with exit 0 under the Node version in `.nvmrc`
+- [x] `dist/index.html` renders an h1 "Kishan Hirani" and the text "Coming soon" (Playwright), with no console errors
+- [x] `dist/` has no `screens/` directory, no server runtime files and no phone number or secret pattern
+- [x] `.nvmrc` and `package-lock.json` are tracked on `main`
 
 **Branches and remote**
-- [ ] `dev` contains Sessions 1 and 2 (`1b36e4a` is an ancestor of `dev`) and is the checked-out branch after the session
-- [ ] `ssh -T git@github-kishanhirani` greets `kishanhirani`, and `origin` uses `github-kishanhirani` with owner `kishanhirani`
-- [ ] `git ls-remote origin` shows `refs/heads/main` equal to local `main` and `refs/heads/dev` equal to local `dev`, and every commit author is `kishanhirani`
+- [x] `dev` contains Sessions 1 and 2 (`1b36e4a` is an ancestor of `dev`) and is the checked-out branch after the session
+- [x] `ssh -T git@github-kishanhirani` greets `kishanhirani`, and `origin` uses `github-kishanhirani` with owner `kishanhirani`
+- [x] `git ls-remote origin` shows `refs/heads/main` equal to local `main` and `refs/heads/dev` equal to local `dev`, and every commit author is `kishanhirani`
 - [ ] **(Kishan)** `https://github.com/kishanhirani/kishan-portfolio` opened while signed in as `kishanhirani` shows the repo as Public, and no `hiren-07` repo was created
 - [ ] **(Kishan)** The Cloudflare Pages project accepts the reported preset, build command, output directory and Node version and builds `main` successfully
+
+### Session notes (2026-11-30)
+
+- Pages settings from the current Cloudflare docs: preset "React (Vite)", build command `npm run build`, output directory `dist`, production branch `main`. Node is read from `.nvmrc` (pinned `22.23.4`, the Pages build image default). The `engines` field is ignored by Pages and kept for local use (`>=22.12.0`, the Vite 8 floor).
+- `main` = `dev` at `cd44745` plus one commit (`ca29677`): `src/App.tsx` Coming soon page, `src/App.module.css`, a description meta in `index.html`, and `publicDir: false` in `vite.config.ts` so `public/screens/` is never copied into `dist/`.
+- At merge time (Session 10): resolve `src/App.tsx` in favour of `dev`, and remove `publicDir: false` from `vite.config.ts` on purpose only when Kishan has answered the client-permission questions. Never let a merge delete `public/screens/`.
+- A top-level `404.html` makes Pages stop its `index.html` fallback, which does not matter for this single page site; Session 9 should keep that in mind.
+- `public/screens/` is part of the public git history on both branches (the repo is public by Kishan's choice). The client-permission questions in `CLAUDE.md` still apply before launch.
+- Verified under Node 22.23.4 from a clean clone of GitHub `main`: `npm ci` and `npm run build` exit 0, `dist/` has only `index.html` and `assets/`, h1 and Coming soon render at 1440, 810 and 390 with no console errors, `/screens/mr-home.jpg` returns 404.
 
 ---
 
