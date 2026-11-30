@@ -1,9 +1,12 @@
+import styles from './App.module.css'
+
 export default function App() {
   return (
-    <main>
-      <div className="content">
-        <h1>Kishan Hirani</h1>
-        <p>Full-Stack Mobile Developer</p>
+    <main className={styles.page}>
+      <div className={styles.inner}>
+        <h1 className={styles.name}>Kishan Hirani</h1>
+        <p className={styles.role}>Full-Stack Mobile Developer</p>
+        <p className={styles.soon}>Coming soon</p>
       </div>
     </main>
   )

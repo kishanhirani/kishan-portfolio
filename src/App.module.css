@@ -1,0 +1,38 @@
+.page {
+  display: flex;
+  align-items: center;
+  min-height: 100svh;
+  padding: var(--space-8) var(--pr) var(--space-8) var(--pl);
+}
+
+.inner {
+  width: 100%;
+  max-width: var(--content-w);
+  margin-inline: auto;
+}
+
+.name {
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+
+.role {
+  margin: var(--space-4) 0 var(--space-6);
+  color: var(--cobalt);
+  font-family: var(--font-display);
+  font-size: var(--fs-lead);
+  font-weight: 700;
+}
+
+.soon {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  margin: 0;
+  padding: 0 26px;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: var(--white);
+  font-weight: 600;
+}
