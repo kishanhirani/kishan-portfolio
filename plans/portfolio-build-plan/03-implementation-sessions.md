@@ -150,7 +150,7 @@
 - [x] `ssh -T git@github-kishanhirani` greets `kishanhirani`, and `origin` uses `github-kishanhirani` with owner `kishanhirani`
 - [x] `git ls-remote origin` shows `refs/heads/main` equal to local `main` and `refs/heads/dev` equal to local `dev`, and every commit author is `kishanhirani`
 - [x] **(Kishan)** `https://github.com/kishanhirani/kishan-portfolio` opened while signed in as `kishanhirani` shows the repo as Public, and no `hiren-07` repo was created (Kishan confirmed with a screenshot: Public, 2 branches, files present)
-- [ ] **(Kishan)** The Cloudflare Pages project accepts the reported preset, build command, output directory and Node version and builds `main` successfully
+- [x] **(Kishan)** The Cloudflare Pages project accepts the reported preset, build command, output directory and Node version and builds `main` successfully (Kishan's screenshot shows "Success" at `kishan-portfolio-1kw.pages.dev`; automated check: HTTP 200, title and description match, asset hashes `index-C22J9sI8.css` and `index-Doasbnol.js` equal the clean-clone build)
 
 ### Session notes (2026-11-30)
 
