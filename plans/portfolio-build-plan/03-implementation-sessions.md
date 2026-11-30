@@ -286,8 +286,8 @@
 8. Added 2026-11-30 at Kishan's request: more ways to get in touch, shown as a row of contact links under the email button, with copy typed in `src/data/content.ts`:
    - GitHub: `https://github.com/kishanhirani`, opens in a new tab with `rel="noopener noreferrer"`.
    - LinkedIn: `https://www.linkedin.com/in/kishan-hirani-8a9b78334` (given by Kishan on 2026-11-30), opens in a new tab with `rel="noopener noreferrer"`.
-   - Discord: Discord has no public profile link by username, so show the handle `nemetonxd` as text with a "Copy" button (clipboard, with a select-text fallback). No link.
-   - WhatsApp: a `wa.me` link needs the phone number in the page, which `CLAUDE.md` forbids ("No phone number anywhere, including metadata"). Kishan gave the number in chat on 2026-11-30; it is deliberately not written in the repo until he confirms the rule may be relaxed for this one link. If he declines, drop WhatsApp.
+   - Discord: dropped on 2026-11-30. A profile link needs a numeric user ID, which Kishan chose not to supply, so Discord is not shown anywhere on the page.
+   - WhatsApp: a `wa.me` link needs the phone number in the page, which `CLAUDE.md` originally forbade. Kishan approved relaxing the rule for this one link on 2026-11-30 (the rule existed to protect client data, his own details are fine) and gave the number in chat. The only allowed pattern is `https://wa.me/919408088399`; `CLAUDE.md`, `docs/content.md` and `CHANGES.md` record it.
    - Every link has a visible text label (colour is never the only signal), a 44px target, a visible focus ring and an accessible name. The `docs/content.md` rule "only facts from content.md" is relaxed for these handles because Kishan supplied them directly. Add them to `docs/content.md` in the same session so the doc stays the source of truth.
    - Update the phone-number test in `src/data/content.test.ts` so it allows exactly the one approved WhatsApp pattern and nothing else (if approved).
 9. Added 2026-11-30 at Kishan's request (conflict intake from Session 4's chat): richer Map Ranking dashboard showcases. Kishan added raw captures to `design-reference/` (`Screenshot 2026-11-30 at 4.04.33 PM.png` Reviews page, `... 4.06.55 PM.png` Widgets list, `... 4.07.03 PM.png` Project gallery widget editor; `... 4.00.01 PM.png` is only the nav reference). Add them as new tabs in the existing Map Ranking `BrowserFrame` (after "CRM apps"): "Reviews", "Widgets", "Project gallery". Rules:
@@ -304,28 +304,41 @@
 ### Verification
 
 **`AiMcp`**
-- [ ] Clicking each prompt runs four steps 600ms apart, then shows the matching reply from `content.md`
-- [ ] The disclaimer text is visible and exact
-- [ ] Reduced motion shows all steps Done and the reply immediately
+- [x] Clicking each prompt runs four steps 600ms apart, then shows the matching reply from `content.md`
+- [x] The disclaimer text is visible and exact
+- [x] Reduced motion shows all steps Done and the reply immediately
 
 **`Native`, `Experience`, `Skills`, `HowIWork`**
-- [ ] Copy matches `content.md`; no percentage bars exist; Skills groups use cobalt, green, magenta, tangerine
-- [ ] Experience is a horizontal timeline at 1440 and vertical at 390
+- [x] Copy matches `content.md`; no percentage bars exist; Skills groups use cobalt, green, magenta, tangerine
+- [x] Experience is a horizontal timeline at 1440 and vertical at 390
 
 **`Contact`**
-- [ ] Button href is `mailto:kishanhirani79@gmail.com`, and the location line is exact
-- [ ] The page contains no phone number, except the single WhatsApp `wa.me` link if Kishan approved it (checked by a scan that allows exactly that one pattern); if he declined, the scan finds none
-- [ ] **(Kishan)** Decides whether the no-phone-number rule may be relaxed for one WhatsApp link; the answer is written to `CHANGES.md`
-- [ ] GitHub link `href` equals `https://github.com/kishanhirani`, has `target="_blank"` and `rel="noopener noreferrer"`, and a read-only HEAD request returns 200
-- [ ] LinkedIn link `href` equals `https://www.linkedin.com/in/kishan-hirani-8a9b78334`, has `target="_blank"` and `rel="noopener noreferrer"` (LinkedIn blocks bots, so a HEAD check is not used)
+- [x] Button href is `mailto:kishanhirani79@gmail.com`, and the location line is exact
+- [x] The page contains no phone number, except the single WhatsApp `wa.me` link if Kishan approved it (checked by a scan that allows exactly that one pattern); if he declined, the scan finds none
+- [x] **(Kishan)** Decides whether the no-phone-number rule may be relaxed for one WhatsApp link; the answer is written to `CHANGES.md`
+- [x] GitHub link `href` equals `https://github.com/kishanhirani`, has `target="_blank"` and `rel="noopener noreferrer"`, and a read-only HEAD request returns 200
+- [x] LinkedIn link `href` equals `https://www.linkedin.com/in/kishan-hirani-8a9b78334`, has `target="_blank"` and `rel="noopener noreferrer"` (LinkedIn blocks bots, so a HEAD check is not used)
 - [ ] **(Kishan)** Opens the LinkedIn link from the deployed or local page and confirms it lands on his own profile
 
 **Map Ranking showcases (added 2026-11-30)**
-- [ ] No file named `Screenshot*.png` is tracked by git or present in `dist/`, and `public/screens/` contains the three new cropped JPGs besides the original 16 (19 files)
-- [ ] Each new JPG is checked by eye in a screenshot and by OCR or pixel review: no browser chrome, no email address, no reviewer names or personal photos; the agency name and street address are only kept if Kishan approves in Session 11 (otherwise masked)
-- [ ] Map Ranking browser frame has six tabs in order New check-in, Rank heatmap, CRM apps, Reviews, Widgets, Project gallery; clicking each switches the `src`, the default is still `web-checkin`, every `img` has numeric width and height, and the tab bar causes no horizontal scroll at 1440, 810, 390 and 320
-- [ ] Discord shows the handle `nemetonxd` as plain text with a working Copy button (Playwright reads the clipboard after a click) and no link
-- [ ] Every contact link has a visible text label, a height of at least 44px and a visible focus ring, and the row wraps without horizontal scroll at 1440, 810, 390 and 320
+- [x] No file named `Screenshot*.png` is tracked by git or present in `dist/`, and `public/screens/` contains the three new cropped JPGs besides the original 16 (19 files)
+- [x] Each new JPG is checked by eye in a screenshot and by OCR or pixel review: no browser chrome, no email address, no reviewer names or personal photos; the agency name and street address are only kept if Kishan approves in Session 11 (otherwise masked)
+- [x] Map Ranking browser frame has six tabs in order New check-in, Rank heatmap, CRM apps, Reviews, Widgets, Project gallery; clicking each switches the `src`, the default is still `web-checkin`, every `img` has numeric width and height, and the tab bar causes no horizontal scroll at 1440, 810, 390 and 320
+- [x] Discord is removed (Kishan, 2026-11-30): the words Discord and the handle `nemetonxd` appear nowhere in `src/`, `docs/`, the rendered page or `dist/`, and the contact row holds exactly GitHub, LinkedIn and WhatsApp
+- [x] Every contact link has a visible text label, a height of at least 44px and a visible focus ring, and the row wraps without horizontal scroll at 1440, 810, 390 and 320
+- [x] Fix-forward (Kishan: wants proper platform icons on the contact links): GitHub, LinkedIn and WhatsApp each show their official brand glyph as an inline `aria-hidden` SVG beside the text label (taken from the Simple Icons set, path data typed in `src/data/contactIcons.ts`, drawn in `currentColor`), the label stays visible, the accessible name is unchanged, and the row still wraps without horizontal scroll at 1440, 810, 390 and 320
+- [x] Fix-forward: the contact row and the email button fit without overflow, mid-word breaks or horizontal page scroll at 320 and 390, and every contact control keeps a visible focus ring when reached with Tab
+
+### Session notes (2026-11-30)
+
+- New files: `Section` (shared shell and title), `AlsoMade`, `AiMcp`, `Native`, `Experience`, `Skills`, `HowIWork`, `Contact`, `ContactLinks`, `ContactIcon` (each with a CSS module), `hooks/useWalkthrough.ts` (600ms steps with a single interval, reduced motion completes at once), `data/contactIcons.ts` (Simple Icons path data, CC0; LinkedIn taken from v13.21.0 because current releases dropped it). Edited: `App.tsx`, `data/{types,content,projects,content.test}.ts`, `BrowserFrame.module.css`, `docs/content.md`, `CLAUDE.md` (phone rule), new `CHANGES.md`.
+- WhatsApp: Kishan approved the one `wa.me` link (the phone rule existed to protect client data). The only allowed pattern is `https://wa.me/919408088399`; a Vitest test and a scan of the rendered page and `dist/` enforce it. The number occurs once in the JS bundle and nowhere else.
+- Discord: first built as a handle plus Copy button, then dropped at Kishan's request (a profile link needs a numeric user ID he chose not to supply). Removed from code, docs, tests and the plan; scans find no trace.
+- Copy fix from Kishan: client meetings are twice a week, not fortnightly (`content.md` and `content.ts`).
+- Map Ranking showcases: the three raw captures were cropped and masked in the scratchpad (reviewer avatar, name and review text blurred, screenshot popover and chat bubble removed, personal photos replaced by neutral placeholders) and saved as `web-reviews.jpg`, `web-widgets.jpg`, `web-gallery.jpg` (60 to 106 KB). Raw PNGs stay git-ignored. The agency name and address stay visible, as in the three existing web screens, pending Session 11; Session 6 replaces all screenshots anyway. OCR (macOS Vision) found no reviewer name, email, account name or browser text.
+- Checks run: typecheck, lint, 38 Vitest tests, build; Playwright suite of 86 assertions (walkthrough timing at 150, 750, 1350, 1950 and 2700 ms for all three prompts, reduced motion, copy equality with `content.md`, skills colours, no percentage bars, horizontal and vertical timeline, contact links, icons, focus rings, 44px targets, phone scan of DOM and `dist/`, six tabs at 1440, 810, 390 and 320, no horizontal scroll); GitHub returns 200 to a read-only HEAD request; screenshots reviewed at 1440, 810 and 390 plus 320 close-ups of the contact row (two layout flaws at 320 found and fixed).
+- Moved to Session 6 (conflict intake, new scope): polish of every screenshot with made-up demo data (change 7), a seventh Platforms tab (change 8), iPhone-style phone frames (change 9), About and Contact shortcuts in the nav and hero (change 10).
+- Open for Kishan: open the LinkedIn link from the page and confirm it lands on his profile.
 
 ---
 
@@ -335,6 +348,7 @@
 **Files changed:**
 - `src/components/RouteLine.tsx`, `src/hooks/{useRouteGeometry,useScrollSpy}.ts`
 - Section components (station anchors), `src/styles/route.css`
+- `public/screens/*.jpg`, `src/data/projects.ts`, `docs/content.md` (screenshot polish, change 7)
 
 ### Changes
 
@@ -345,6 +359,23 @@
 4. Scroll dot sits at mid-screen on the line; station dots are 34px white circles with a 7px ink border and a 1s pulse on hover.
 5. Scroll-spy (`IntersectionObserver`) sets `aria-current` on the matching legend item and updates the hash without scroll jumps (`history.replaceState`). Landing on `/#budget` scrolls to the right place.
 6. Fallback: if measurement throws, render static colored segments so nothing looks broken.
+7. Added 2026-11-30 at Kishan's request (conflict intake from Session 5's chat): improve every screenshot on the page. Kishan finds the current ones, across all the apps, not flattering (test data such as "Test user", "23, Check, Check" and transactions named "10" and "231", plain or empty states, uneven framing). He allows made-up demo content and platform screenshots. Rules:
+   - Replace the weak screens with polished ones for all four projects, the three Map Ranking showcase tabs from Session 5 included, as JPGs in `public/screens/` (same `id`-based filenames or new ones listed in `projects.ts`). Build them as clean demo screens from the real app layouts with believable made-up sample data, or re-capture from a local or demo build seeded with clean data. Keep each frame's aspect ratio, `width` and `height` attributes, and alt text accurate to what is shown.
+   - Demo data is clearly generic: no real client, business, person or address names, no email, no reviewer names or photos, no real phone numbers. It is a demo of the product and must not be presented as a real result. No new numbers, ratings, rankings or revenue claims appear in the page copy because of it, so `docs/content.md` still holds every fact. If a screen shows figures, they are plausible but obviously sample (for example a sample business such as "Sample Plumbing Co").
+   - Platform screenshots (for example how a published post or review reply looks on Google Business Profile, Facebook or Instagram) may be added to the Map Ranking panel, built as neutral recreations or captured from Kishan's own demo accounts. Third-party logos and trademarks are kept to plain text names unless Kishan approves otherwise. Any new image is added to the Map Ranking tabs or shot rows without breaking the 1284:838 frame rule or the 390px layout.
+   - Raw or unmasked captures are never committed (the repo rule in `CLAUDE.md` still applies). Only finished JPGs in `public/screens/` are tracked, each compressed to a sensible size (target 150 KB or less for phone screens, 300 KB or less for web screens) so the Lighthouse budget in Session 9 holds.
+   - The Session 11 client-permission questions are updated: with generic demo data the agency name and street address no longer appear, so those questions are replaced by one question about describing each project publicly.
+8. **Must-have** (Kishan, 2026-11-30: "I need this screenshot there at all costs"). Added at Kishan's request (conflict intake from Session 5's chat): a seventh Map Ranking web tab, "Platforms", showing the Platform Integrations settings page (cards for Website Widget, Google Business Profile, Facebook, Instagram, YouTube and TikTok with connected and reconnect states). The correct capture is now on disk: `Screenshot 2026-11-30 at 4.41.27 PM.png` (1920x1080, Platform Integrations page, six platform cards) at the repo root. The file name contains a narrow no-break space before `PM`, so match it with a glob. It is untracked but not git-ignored (only `design-reference/Screenshot*.png` is), so it must never be committed: this session first moves it into `design-reference/` and adds a root-level `Screenshot*.png` rule to `.gitignore`. Crop to the dashboard area (about x 252 to 1500 and y 143 to 890, no browser chrome, no sidebar, no footer links). The tab ships from this real capture after masking the account data listed below. Rules:
+   - Same treatment as every other web screen: cropped to the dashboard area, JPG in `public/screens/` (`web-platforms.jpg`) with numeric `width` and `height`, tab and alt text typed in `src/data/projects.ts` and `docs/content.md` (tab order after "Project gallery").
+   - The capture shows real-looking account data (a person's name and Instagram handle, a YouTube channel named "test acc", a Facebook page name with a `SESSION_INVALIDATED` error, the agency address). Replace all of it with generic sample data, and show every card in a healthy "Connected" state except at most one neutral "Connect" card, so the page reads as a working integration list, not an error state. Third-party logos follow change 7's rule (plain text names unless Kishan approves the real logos, which he is asked in the verification item below).
+10. Added 2026-11-30 at Kishan's request (conflict intake from Session 5's chat): quick access to contact and about from the top of the page, so a visitor does not have to scroll to the end. Rules:
+   - Nav: add two plain text links, "About" (to the Experience section, which gets an `id`) and "Contact" (to `#contact`), beside the existing "Email me" button. They show at 1100px and wider; below that they collapse into the existing layout so the nav row never overflows at any width from 320 to 1920, and every target is at least 44px. The six legend pills and their scroll-spy behaviour from Session 4 are unchanged.
+   - Hero: under the two buttons, add a compact row of icon links (GitHub, LinkedIn, WhatsApp) that reuses `contactLinks` and the icon set from Session 5, so there is one source of truth. Each has a visible or accessible text name, a 44px target and a focus ring;
+   - Hero stays calm: the row is small and sits below the buttons, no colour field, and the hero still reads "builds whole products, then email him" within 10 seconds.
+9. Added 2026-11-30 at Kishan's request (conflict intake from Session 5's chat): make every phone mockup look like an iPhone. Applies to `PhoneFrame` everywhere it is used (hero fan, the four project panels, lightbox preview if it shows the frame). Rules:
+   - Replace the heavy 7px ink border with a modern iPhone look: slim black bezel (about 3 to 4% of the width), large corner radius (about 15% of the width), a Dynamic Island pill at the top centre, subtle side buttons (silent switch and volume on the left, power on the right) drawn with CSS, and a thin home indicator bar near the bottom edge. The existing white outer ring and the 4px small-hero variant keep working.
+   - The screenshots already contain a status bar and their own bottom navigation, so the Dynamic Island must overlay the status bar area without hiding real content: check each of the 13 phone screens at 1440, 810 and 390, and crop or shift a screen by a few pixels only if the island covers visible UI.
+   - Decorative parts are `aria-hidden`, add no extra tab stops, do not change the image `width` and `height` attributes, cause no layout shift and no horizontal scroll, and stay readable with reduced motion on. The phone width and the hero fan rotation stay as built.
 
 ### How the agent verifies
 
@@ -363,6 +394,31 @@
 **`useScrollSpy`**
 - [ ] Scrolling to each project sets `aria-current` on exactly one legend item matching it
 - [ ] Opening `/#mamma` directly lands on the Mamma panel with correct offset below the nav
+
+**Screenshot polish (added 2026-11-30)**
+- [ ] Every screen referenced in `projects.ts` and `heroPhones` resolves to an existing JPG in `public/screens/`, every `img` keeps numeric `width` and `height` matching the file's real pixel size (read with an image tool), and no file in `public/` or `dist/` is a raw capture (`Screenshot*.png` count is 0)
+- [ ] OCR over every JPG finds none of the known test strings (`Test user`, `Check, Check`, the transaction names `10` and `231`), no `@` email pattern, no phone pattern, and no real client or agency name or street address
+- [ ] File sizes are at most 150 KB per phone screen and 300 KB per web screen, and `npm run build` output shows `dist/screens/` within that budget
+- [ ] Map Ranking, LVL UP, Mamma Healthcare and Calendar Budget panels each render at 1440, 810 and 390 with every screenshot loaded (no broken `img`, `naturalWidth` above 0), no layout shift when images load, and no horizontal scroll
+- [ ] Any new platform screenshot tab or row shows no third-party logo image (text names only unless approved), has accurate alt text, and the Map Ranking tab bar still fits at 1440, 810, 390 and 320
+- [ ] Session 11's pre-launch questions in this file are updated to match the new demo data (agency and address questions replaced)
+- [ ] `git status` shows no `Screenshot*.png` at the repo root, `.gitignore` covers root-level `Screenshot*.png`, and `git ls-files` lists none
+- [ ] Map Ranking frame has seven tabs, the seventh "Platforms" after "Project gallery"; clicking it switches `src` to `/screens/web-platforms.jpg`, the default is still `web-checkin`, width and height are numeric and match the file, and the tab bar causes no horizontal scroll at 1440, 810, 390 and 320
+- [ ] OCR over `web-platforms.jpg` finds none of the captured real strings (the person's name and handle, `test acc`, the Facebook page name, `SESSION_INVALIDATED`, the street address); the file is at most 300 KB
+- [ ] **(Kishan)** Says whether real platform logos (Google, Facebook, Instagram, YouTube, TikTok) may appear in the Platforms screen, or keeps text names only; the answer is written to `CHANGES.md`
+
+**iPhone frames (added 2026-11-30)**
+- [ ] Every `PhoneFrame` on the page renders an `aria-hidden` Dynamic Island element and a home indicator element, the frame's computed `border-radius` is at least 12% of its width, and the border width is at most 5px at 1440, 810 and 390 (Playwright over all frames in the hero and the four panels)
+- [ ] The count of `PhoneFrame` instances with the island equals the count of phone frames on the page (no old-style frame is left), and no extra element is focusable inside a frame (tab order unchanged)
+- [ ] Screenshots of each of the 13 phone screens at 1440 and 390 show the island not covering visible UI (pixel check on the island's box against the screenshot's top status bar area, plus a visual check), and no image `width` or `height` attribute changed
+- [ ] No horizontal scroll and no layout shift (CLS 0.02 or lower) at 1440, 810, 390 and 320 after the change, and the hero fan keeps its rotation and pill links
+- [ ] **(Kishan)** Looks at the phones at desktop and phone width and confirms they read as iPhones, or lists changes (changes are added to this session as new items)
+
+**Nav and hero shortcuts (added 2026-11-30)**
+- [ ] The nav contains "About" linking to the Experience section's id and "Contact" linking to `#contact`; clicking each scrolls the target below the sticky nav, and both are hidden or collapsed below 1100 without breaking the layout
+- [ ] The nav row has no horizontal overflow at any width from 320 to 1920 and every nav target is at least 44px tall; the six legend links still set `aria-current` correctly while scrolling
+- [ ] The hero shows three icon links built from the same `contactLinks` data as the contact section (no duplicated URLs in the code), each at least 44px with a visible focus ring, and the hero has no horizontal scroll at 1440, 810, 390 and 320
+- [ ] **(Kishan)** Looks at the before and after screenshots for each project and confirms they now look flattering, or lists changes (changes are added to this session as new items)
 
 ---
 
