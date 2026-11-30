@@ -308,6 +308,49 @@
 
 ---
 
+## Session 6B: Whimsical artsy pointer trail
+
+**Added:** 2026-11-30, at Kishan's request. Runs after Session 6 because it reads the current section colour from `useScrollSpy`, and before Session 7 so the motion, contrast and axe passes cover it.
+**Goal:** A playful, artsy pointer effect for desktop that fits the transit map idea and never gets in the way: off on touch, off with reduced motion, and the native cursor is never hidden.
+**Files changed:**
+- `src/components/PointerTrail.tsx` and `PointerTrail.module.css`
+- `src/hooks/usePointerTrail.ts`
+- `src/App.tsx` (mount once)
+
+### Changes
+
+1. Enable only when `(hover: hover) and (pointer: fine)` matches and reduced motion is off. Re-evaluate when either changes. Otherwise render nothing.
+2. Keep the native cursor (no `cursor: none`) so the text caret, link hand and zoom-in cursor on screenshots still work. The effect is a decorative layer: `aria-hidden="true"`, `pointer-events: none`, never covering a focus ring.
+3. Follower: a 34px station dot (white fill, 7px ink border, same as `Station`) that eases behind the pointer. Behind it a short trail of up to 10 small solid dots that shrink and fade, coloured with the current section's line colour (cobalt, aqua, magenta, tangerine, green, yellow). Solid colours only: no gradients, glow, blur or glassmorphism.
+4. Whimsy, kept to three moments: over links, buttons and screenshots the follower swells into a ring with one small wobble; a click drops a "stamp" (a station dot that fades over 600ms in the section colour); over the hero phones the ring takes the phone's pill colour.
+5. Performance: one `requestAnimationFrame` loop, `transform` and `opacity` only, no layout reads, paused on `visibilitychange`, no library, at most 3 KB gzipped added to the bundle.
+6. Accessibility: the effect carries no meaning (decoration only), no flashing more than 3 times per second, and it hides while the lightbox dialog is open.
+
+### How the agent verifies
+
+- Playwright with a mouse at 1440, plus checks with `reducedMotion: 'reduce'` and with touch emulation (`hasTouch`, coarse pointer).
+- Move the mouse over each project panel and read the trail's computed colour against the section token.
+- Count long tasks during 2 seconds of mouse movement, and compare `npm run build` gzip size with and without the component.
+- axe run and a keyboard Tab walk with the effect active.
+
+### Verification
+
+**Behaviour**
+- [ ] With a fine pointer, one `aria-hidden` layer with `pointer-events: none` exists and `getComputedStyle(document.body).cursor` is not `none`
+- [ ] With reduced motion on, or with touch emulation, the layer is absent from the DOM
+- [ ] Over each project panel the trail colour equals that section's colour token
+- [ ] Hovering a link adds the ring state, and a click adds a stamp that is gone from the DOM after 600ms plus a margin
+
+**Performance and accessibility**
+- [ ] Zero long tasks (over 50ms) during 2 seconds of scripted mouse movement, and no layout reads in the loop (code reviewed)
+- [ ] The bundle grows by at most 3 KB gzipped
+- [ ] axe reports zero serious or critical violations with the effect active, and focus rings stay visible on Tab
+
+**(Kishan)** Visual judgment
+- [ ] Kishan moves the mouse around the page on desktop, confirms the effect feels playful but not distracting, or lists changes (changes are added to this session as new items)
+
+---
+
 ## Session 7: Motion polish, responsive and accessibility pass
 
 **Goal:** Behaviour matches `motion-and-states.md` and the page passes the "done" bar for responsive and accessibility.
@@ -323,6 +366,7 @@
 4. Contrast pass for every color pairing (text on cobalt, aqua, magenta, tangerine, green, yellow, ink, daylight) against WCAG AA.
 5. Check that color is never the only signal (legend labels, pressed states, station states).
 6. Add `lang`, landmark roles, heading order, `alt` text from the design reference.
+7. Include the Session 6B pointer trail in the motion, contrast, keyboard and axe passes, and in the reduced motion check.
 
 ### How the agent verifies
 
