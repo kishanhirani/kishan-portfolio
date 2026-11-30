@@ -18,7 +18,7 @@ export const meta = {
 export const hero = {
   line: 'I build production apps end to end, from native iOS and Android modules to the APIs, billing and web dashboards behind them.',
   location: 'Rajkot, Gujarat, India. Available to work fully remote.',
-  emailButton: 'Email me',
+  contactButton: 'Contact me',
   workButton: 'See the work',
 }
 

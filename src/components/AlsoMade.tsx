@@ -4,7 +4,7 @@ import styles from './AlsoMade.module.css'
 
 export function AlsoMade() {
   return (
-    <Section tone="white" labelledBy="also-made-title">
+    <Section station="ink" tone="white" labelledBy="also-made-title">
       <SectionTitle id="also-made-title" size="card">
         {alsoMadeTitle}
       </SectionTitle>

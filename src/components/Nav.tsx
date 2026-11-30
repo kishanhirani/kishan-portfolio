@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
-import { meta } from '../data/content.ts'
-import { navItems } from '../data/nav.ts'
+import { hero, meta } from '../data/content.ts'
+import { aboutLink, navItems } from '../data/nav.ts'
 import { Button } from './Button.tsx'
 import styles from './Nav.module.css'
 
@@ -40,8 +40,11 @@ export function Nav({ activeId }: NavProps) {
           })}
         </ul>
         <div className={styles.cta}>
-          <Button href={meta.mailto} size="sm">
-            Email me
+          <a className={styles.about} href={aboutLink.href}>
+            {aboutLink.label}
+          </a>
+          <Button href="#contact" size="sm">
+            {hero.contactButton}
           </Button>
         </div>
       </div>

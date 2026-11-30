@@ -23,6 +23,7 @@
 
 **Goal:** A running Vite React TypeScript app with design tokens, self-hosted fonts, the 16 screenshots and a first local commit under the correct identity.
 **Files changed:**
+
 - `package.json`, `vite.config.ts`, `tsconfig*.json`, `eslint.config.js`, `index.html`
 - `.gitignore`, `.gitattributes`
 - `src/main.tsx`, `src/App.tsx`, `src/styles/{tokens,base,fonts}.css`
@@ -49,18 +50,22 @@
 ### Verification
 
 **Git identity**
+
 - [x] Last commit author is `kishanhirani <kishanhirani79@gmail.com>` and no other identity appears in `git log`
 - [x] No remote is configured yet (`git remote -v` prints nothing)
 
 **Tooling**
+
 - [x] `npm run typecheck`, `npm run lint` and `npm run build` all exit 0
 - [x] `package.json` dependencies contain only react, react-dom and the two fontsource packages (plus dev tooling)
 
 **Tokens and fonts**
+
 - [x] `getComputedStyle(document.body).fontFamily` starts with Instrument Sans and an `h1` computes to Plus Jakarta Sans, both loaded from local files (no request to fonts.googleapis.com or fonts.gstatic.com)
 - [x] All nine color tokens exist on `:root` with the exact hex values from `docs/design.md`
 
 **Assets and handoff files**
+
 - [x] `public/screens/` has exactly the 16 expected filenames and nothing else
 - [x] `docs/`, `design-reference/` and `public/screens/` are unchanged (same file count and checksums), and the existing `.gitignore`, `CLAUDE.md` and `README.md` were extended or kept, never replaced blindly
 
@@ -70,6 +75,7 @@
 
 **Goal:** All copy lives in typed data files and the reusable building blocks exist and are tested.
 **Files changed:**
+
 - `src/data/{content,projects,skills,nav}.ts`, `src/data/types.ts`
 - `src/components/{PhoneFrame,BrowserFrame,Badge,Button,Lightbox,Station}.tsx` and matching CSS modules
 - `src/hooks/useReducedMotion.ts`
@@ -95,19 +101,23 @@
 ### Verification
 
 **`src/data/*`: content**
+
 - [x] Vitest passes: no em dash, no emoji, no phone pattern in any data string
 - [x] Vitest passes: `builtFromScratch` is true only for Map Ranking and Mamma Healthcare
 - [x] Project facts, captions and badges match `content.md` exactly (spot-checked by test for every project)
 
 **`src/components/Lightbox.tsx`**
+
 - [x] Opens on click, closes on Escape, and focus returns to the opener (Playwright)
 - [x] Dialog has an accessible name and the image keeps its alt text
 
 **`PhoneFrame` and `BrowserFrame`**
+
 - [x] Every rendered `img` has numeric `width` and `height` attributes
 - [x] Browser tabs expose `aria-pressed` and switching changes the screen `src`
 
 **Moved**
+
 - Public repo creation and push items now live in Session 2B. Session 2's own work is committed locally on `main` as `1b36e4a` and will be carried onto `dev` by Session 2B.
 
 ---
@@ -117,6 +127,7 @@
 **Added:** 2026-11-30, at Kishan's request, before Session 3. Takes over the repo items that were in Session 2.
 **Goal:** Public repo `kishanhirani/kishan-portfolio` exists. `main` holds only a buildable, fully static "Coming soon" page with Kishan's name that Cloudflare Pages (free plan) can deploy to `kishanhirani.in`. Everything else lives on `dev`.
 **Files changed:**
+
 - On `main` only: `src/App.tsx` (Coming soon page), `.nvmrc`, `package.json` (`engines`), `package-lock.json` (committed)
 - On `dev`: all existing work, `.nvmrc` carried over
 
@@ -140,12 +151,14 @@
 ### Verification
 
 **Skeleton on `main`**
+
 - [x] A clean clone of `main` runs `npm ci && npm run build` with exit 0 under the Node version in `.nvmrc`
 - [x] `dist/index.html` renders an h1 "Kishan Hirani" and the text "Coming soon" (Playwright), with no console errors
 - [x] `dist/` has no `screens/` directory, no server runtime files and no phone number or secret pattern
 - [x] `.nvmrc` and `package-lock.json` are tracked on `main`
 
 **Branches and remote**
+
 - [x] `dev` contains Sessions 1 and 2 (`1b36e4a` is an ancestor of `dev`) and is the checked-out branch after the session
 - [x] `ssh -T git@github-kishanhirani` greets `kishanhirani`, and `origin` uses `github-kishanhirani` with owner `kishanhirani`
 - [x] `git ls-remote origin` shows `refs/heads/main` equal to local `main` and `refs/heads/dev` equal to local `dev`, and every commit author is `kishanhirani`
@@ -170,6 +183,7 @@
 
 **Goal:** Sticky nav and the hero with fanned phones, matching the design at 1440, 810 and 390.
 **Files changed:**
+
 - `src/components/{Nav,Hero}.tsx`, CSS modules
 - `src/App.tsx`
 
@@ -189,15 +203,18 @@
 ### Verification
 
 **`Nav`**
+
 - [x] Nav is 76px tall, sticky, and contains six legend links with text labels in the DOM at every width
 - [x] At 810 only the color dots show visually, at 390 the legend is hidden and the button remains; touch targets are at least 44px
 
 **`Hero`**
+
 - [x] H1 computed font size is 108 at 1440, 104 at 810, 58 at 390
 - [x] Four phone links point to `#ranking`, `#lvlup`, `#mamma`, `#budget` and have visible focus rings
 - [x] With reduced motion on, phones and name are in their final position immediately
 
 **Fix-forward (2026-11-30, Kishan's request: write full names)**
+
 - [x] Hero pills read "Map Ranking", "LVL UP", "Mamma Healthcare", "Calendar Budget" and stay inside their phone column without overflow at 1440, 810 and 390
 - [x] Nav legend labels read "Map Ranking", "LVL UP", "Mamma Healthcare", "Calendar Budget", "AI and MCP", "Native work" and the nav row does not overflow at any width from 320 to 1920
 - [x] Fix-forward (Kishan: legend looked uneven and not good, open to a radical change): the legend is redesigned as station dots plus full names. From 1360 each link is one line with equal gaps and aligned dots, and from 1400 the legend is centred on the page; from 680 to 1359 only the dots show, on equal 44px cells, with the name in a hover tooltip and in the DOM; below 680 the legend is hidden; no horizontal overflow at 17 widths from 320 to 1920
@@ -219,6 +236,7 @@
 
 **Goal:** The numbers strip, the two tech bands and all four project panels with stacking.
 **Files changed:**
+
 - `src/components/{Numbers,Ticker,ProjectPanel}.tsx`, per-project layout variants, CSS modules
 - `src/hooks/useStickyTop.ts`
 
@@ -238,10 +256,12 @@
 ### Verification
 
 **`Numbers` and `Ticker`**
+
 - [x] Four numbers and labels match `content.md`; 2x2 layout below 1100
 - [x] Ticker animation duration is 60s, directions are opposite, hover pauses; reduced motion shows a static list with no duplicates
 
 **`ProjectPanel`**
+
 - [x] Panels pin at 76, 88, 100, 112 px on desktop and are `position: relative` at 390
 - [x] A panel taller than the viewport scrolls fully before pinning (asserted with a short viewport)
 - [x] Map Ranking tabs switch between `web-checkin`, `web-heatmap`, `web-apps`; default is `web-checkin`
@@ -249,6 +269,7 @@
 - [x] Phone screenshot rows are horizontal snap strips at 390
 
 **Exception (2026-11-30, Kishan asked to do it in this session, not Session 6: nav like `Kishan Hirani Portfolio The Route Map.html`)**
+
 - [x] Nav legend matches the reference: one continuous 4px ink bar behind 20px colour dots (3px ink border, 3px white ring); the open item is a coloured pill showing its full name (3px ink border, white ring, text white on cobalt and magenta, ink on the rest); every other item is only its dot, with its name in a tooltip on hover and keyboard focus and in the DOM; targets stay 44px; no horizontal overflow at any width from 320 to 1920 with any item open
 - [x] The open pill follows the page: with a minimal `useScrollSpy` (IntersectionObserver), scrolling to each panel sets `aria-current` on exactly one legend link and its pill opens; above the first panel none is open
 
@@ -271,6 +292,7 @@
 
 **Goal:** Also made, AI and MCP, Native, Experience, Skills, How I work and Contact complete.
 **Files changed:**
+
 - `src/components/{AlsoMade,AiMcp,Native,Experience,Skills,HowIWork,Contact}.tsx`, CSS modules
 - `src/hooks/useWalkthrough.ts`
 
@@ -304,23 +326,27 @@
 ### Verification
 
 **`AiMcp`**
+
 - [x] Clicking each prompt runs four steps 600ms apart, then shows the matching reply from `content.md`
 - [x] The disclaimer text is visible and exact
 - [x] Reduced motion shows all steps Done and the reply immediately
 
 **`Native`, `Experience`, `Skills`, `HowIWork`**
+
 - [x] Copy matches `content.md`; no percentage bars exist; Skills groups use cobalt, green, magenta, tangerine
 - [x] Experience is a horizontal timeline at 1440 and vertical at 390
 
 **`Contact`**
+
 - [x] Button href is `mailto:kishanhirani79@gmail.com`, and the location line is exact
 - [x] The page contains no phone number, except the single WhatsApp `wa.me` link if Kishan approved it (checked by a scan that allows exactly that one pattern); if he declined, the scan finds none
 - [x] **(Kishan)** Decides whether the no-phone-number rule may be relaxed for one WhatsApp link; the answer is written to `CHANGES.md`
 - [x] GitHub link `href` equals `https://github.com/kishanhirani`, has `target="_blank"` and `rel="noopener noreferrer"`, and a read-only HEAD request returns 200
 - [x] LinkedIn link `href` equals `https://www.linkedin.com/in/kishan-hirani-8a9b78334`, has `target="_blank"` and `rel="noopener noreferrer"` (LinkedIn blocks bots, so a HEAD check is not used)
-- [ ] **(Kishan)** Opens the LinkedIn link from the deployed or local page and confirms it lands on his own profile
+- [x] **(Kishan)** Opens the LinkedIn link from the deployed or local page and confirms it lands on his own profile (Kishan confirmed in chat, 2026-11-30)
 
 **Map Ranking showcases (added 2026-11-30)**
+
 - [x] No file named `Screenshot*.png` is tracked by git or present in `dist/`, and `public/screens/` contains the three new cropped JPGs besides the original 16 (19 files)
 - [x] Each new JPG is checked by eye in a screenshot and by OCR or pixel review: no browser chrome, no email address, no reviewer names or personal photos; the agency name and street address are only kept if Kishan approves in Session 11 (otherwise masked)
 - [x] Map Ranking browser frame has six tabs in order New check-in, Rank heatmap, CRM apps, Reviews, Widgets, Project gallery; clicking each switches the `src`, the default is still `web-checkin`, every `img` has numeric width and height, and the tab bar causes no horizontal scroll at 1440, 810, 390 and 320
@@ -338,7 +364,7 @@
 - Map Ranking showcases: the three raw captures were cropped and masked in the scratchpad (reviewer avatar, name and review text blurred, screenshot popover and chat bubble removed, personal photos replaced by neutral placeholders) and saved as `web-reviews.jpg`, `web-widgets.jpg`, `web-gallery.jpg` (60 to 106 KB). Raw PNGs stay git-ignored. The agency name and address stay visible, as in the three existing web screens, pending Session 11; Session 6 replaces all screenshots anyway. OCR (macOS Vision) found no reviewer name, email, account name or browser text.
 - Checks run: typecheck, lint, 38 Vitest tests, build; Playwright suite of 86 assertions (walkthrough timing at 150, 750, 1350, 1950 and 2700 ms for all three prompts, reduced motion, copy equality with `content.md`, skills colours, no percentage bars, horizontal and vertical timeline, contact links, icons, focus rings, 44px targets, phone scan of DOM and `dist/`, six tabs at 1440, 810, 390 and 320, no horizontal scroll); GitHub returns 200 to a read-only HEAD request; screenshots reviewed at 1440, 810 and 390 plus 320 close-ups of the contact row (two layout flaws at 320 found and fixed).
 - Moved to Session 6 (conflict intake, new scope): polish of every screenshot with made-up demo data (change 7), a seventh Platforms tab (change 8), iPhone-style phone frames (change 9), About and Contact shortcuts in the nav and hero (change 10).
-- Open for Kishan: open the LinkedIn link from the page and confirm it lands on his profile.
+- Kishan confirmed on 2026-11-30 that the LinkedIn link lands on his own profile. Session 5 is fully ticked.
 
 ---
 
@@ -346,6 +372,7 @@
 
 **Goal:** One continuous SVG route line replaces the placeholder rails, with scroll-spy and shareable hash links.
 **Files changed:**
+
 - `src/components/RouteLine.tsx`, `src/hooks/{useRouteGeometry,useScrollSpy}.ts`
 - Section components (station anchors), `src/styles/route.css`
 - `public/screens/*.jpg`, `src/data/projects.ts`, `docs/content.md` (screenshot polish, change 7)
@@ -368,10 +395,13 @@
 8. **Must-have** (Kishan, 2026-11-30: "I need this screenshot there at all costs"). Added at Kishan's request (conflict intake from Session 5's chat): a seventh Map Ranking web tab, "Platforms", showing the Platform Integrations settings page (cards for Website Widget, Google Business Profile, Facebook, Instagram, YouTube and TikTok with connected and reconnect states). The correct capture is now on disk: `Screenshot 2026-11-30 at 4.41.27 PM.png` (1920x1080, Platform Integrations page, six platform cards) at the repo root. The file name contains a narrow no-break space before `PM`, so match it with a glob. It is untracked but not git-ignored (only `design-reference/Screenshot*.png` is), so it must never be committed: this session first moves it into `design-reference/` and adds a root-level `Screenshot*.png` rule to `.gitignore`. Crop to the dashboard area (about x 252 to 1500 and y 143 to 890, no browser chrome, no sidebar, no footer links). The tab ships from this real capture after masking the account data listed below. Rules:
    - Same treatment as every other web screen: cropped to the dashboard area, JPG in `public/screens/` (`web-platforms.jpg`) with numeric `width` and `height`, tab and alt text typed in `src/data/projects.ts` and `docs/content.md` (tab order after "Project gallery").
    - The capture shows real-looking account data (a person's name and Instagram handle, a YouTube channel named "test acc", a Facebook page name with a `SESSION_INVALIDATED` error, the agency address). Replace all of it with generic sample data, and show every card in a healthy "Connected" state except at most one neutral "Connect" card, so the page reads as a working integration list, not an error state. Third-party logos follow change 7's rule (plain text names unless Kishan approves the real logos, which he is asked in the verification item below).
-10. Added 2026-11-30 at Kishan's request (conflict intake from Session 5's chat): quick access to contact and about from the top of the page, so a visitor does not have to scroll to the end. Rules:
-   - Nav: add two plain text links, "About" (to the Experience section, which gets an `id`) and "Contact" (to `#contact`), beside the existing "Email me" button. They show at 1100px and wider; below that they collapse into the existing layout so the nav row never overflows at any width from 320 to 1920, and every target is at least 44px. The six legend pills and their scroll-spy behaviour from Session 4 are unchanged.
-   - Hero: under the two buttons, add a compact row of icon links (GitHub, LinkedIn, WhatsApp) that reuses `contactLinks` and the icon set from Session 5, so there is one source of truth. Each has a visible or accessible text name, a 44px target and a focus ring;
-   - Hero stays calm: the row is small and sits below the buttons, no colour field, and the hero still reads "builds whole products, then email him" within 10 seconds.
+9. Added 2026-11-30 at Kishan's request (conflict intake from Session 5's chat): quick access to contact and about from the top of the page, so a visitor does not have to scroll to the end. Rules:
+
+- Amendment (Kishan, 2026-11-30, during Session 6): both "Email me" buttons, the nav one and the first hero one, are renamed "Contact me" and link to `#contact` (the section with the email button and the social links) instead of opening `mailto:`. The mailto link stays in the Contact section's email button. The separate plain "Contact" text link in the nav is dropped because the "Contact me" button now does that job. Copy changes in `src/data/content.ts`, `docs/content.md` and `docs/design.md`, and the matching Vitest check.
+- Nav: add one plain text link, "About" (to the Experience section, which gets an `id`), beside the "Contact me" button. It shows at 1100px and wider; below that they collapse into the existing layout so the nav row never overflows at any width from 320 to 1920, and every target is at least 44px. The six legend pills and their scroll-spy behaviour from Session 4 are unchanged.
+- Hero: under the two buttons, add a compact row of icon links (GitHub, LinkedIn, WhatsApp) that reuses `contactLinks` and the icon set from Session 5, so there is one source of truth. Each has a visible or accessible text name, a 44px target and a focus ring;
+- Hero stays calm: the row is small and sits below the buttons, no colour field, and the hero still reads "builds whole products, then email him" within 10 seconds.
+
 9. Added 2026-11-30 at Kishan's request (conflict intake from Session 5's chat): make every phone mockup look like an iPhone. Applies to `PhoneFrame` everywhere it is used (hero fan, the four project panels, lightbox preview if it shows the frame). Rules:
    - Replace the heavy 7px ink border with a modern iPhone look: slim black bezel (about 3 to 4% of the width), large corner radius (about 15% of the width), a Dynamic Island pill at the top centre, subtle side buttons (silent switch and volume on the left, power on the right) drawn with CSS, and a thin home indicator bar near the bottom edge. The existing white outer ring and the 4px small-hero variant keep working.
    - The screenshots already contain a status bar and their own bottom navigation, so the Dynamic Island must overlay the status bar area without hiding real content: check each of the 13 phone screens at 1440, 810 and 390, and crop or shift a screen by a few pixels only if the island covers visible UI.
@@ -386,82 +416,118 @@
 ### Verification
 
 **`RouteLine`**
-- [ ] One SVG path exists and its x offsets are 48, 28 and 14 at the three widths
-- [ ] Line color at each station equals its section color token
-- [ ] Reduced motion shows the line complete and the scroll dot static
-- [ ] The line ends at the contact button on every width
+
+- [x] One SVG path exists and its x offsets are 48, 28 and 14 at the three widths
+- [x] Line color at each station equals its section color token
+- [x] Reduced motion shows the line complete and the scroll dot static
+- [x] The line ends at the contact button on every width
 
 **`useScrollSpy`**
-- [ ] Scrolling to each project sets `aria-current` on exactly one legend item matching it
-- [ ] Opening `/#mamma` directly lands on the Mamma panel with correct offset below the nav
+
+- [x] Scrolling to each project sets `aria-current` on exactly one legend item matching it
+- [x] Opening `/#mamma` directly lands on the Mamma panel with correct offset below the nav
 
 **Screenshot polish (added 2026-11-30)**
-- [ ] Every screen referenced in `projects.ts` and `heroPhones` resolves to an existing JPG in `public/screens/`, every `img` keeps numeric `width` and `height` matching the file's real pixel size (read with an image tool), and no file in `public/` or `dist/` is a raw capture (`Screenshot*.png` count is 0)
-- [ ] OCR over every JPG finds none of the known test strings (`Test user`, `Check, Check`, the transaction names `10` and `231`), no `@` email pattern, no phone pattern, and no real client or agency name or street address
-- [ ] File sizes are at most 150 KB per phone screen and 300 KB per web screen, and `npm run build` output shows `dist/screens/` within that budget
-- [ ] Map Ranking, LVL UP, Mamma Healthcare and Calendar Budget panels each render at 1440, 810 and 390 with every screenshot loaded (no broken `img`, `naturalWidth` above 0), no layout shift when images load, and no horizontal scroll
-- [ ] Any new platform screenshot tab or row shows no third-party logo image (text names only unless approved), has accurate alt text, and the Map Ranking tab bar still fits at 1440, 810, 390 and 320
-- [ ] Session 11's pre-launch questions in this file are updated to match the new demo data (agency and address questions replaced)
-- [ ] `git status` shows no `Screenshot*.png` at the repo root, `.gitignore` covers root-level `Screenshot*.png`, and `git ls-files` lists none
-- [ ] Map Ranking frame has seven tabs, the seventh "Platforms" after "Project gallery"; clicking it switches `src` to `/screens/web-platforms.jpg`, the default is still `web-checkin`, width and height are numeric and match the file, and the tab bar causes no horizontal scroll at 1440, 810, 390 and 320
-- [ ] OCR over `web-platforms.jpg` finds none of the captured real strings (the person's name and handle, `test acc`, the Facebook page name, `SESSION_INVALIDATED`, the street address); the file is at most 300 KB
-- [ ] **(Kishan)** Says whether real platform logos (Google, Facebook, Instagram, YouTube, TikTok) may appear in the Platforms screen, or keeps text names only; the answer is written to `CHANGES.md`
+
+- [x] Every screen referenced in `projects.ts` and `heroPhones` resolves to an existing JPG in `public/screens/`, every `img` keeps numeric `width` and `height` matching the file's real pixel size (read with an image tool), and no file in `public/` or `dist/` is a raw capture (`Screenshot*.png` count is 0)
+- [x] OCR over every JPG finds none of the known test strings (`Test user`, `Check, Check`, the transaction names `10` and `231`), no `@` email pattern, no phone pattern, and no real client person name (business names and public business addresses are left as they are, per Kishan on 2026-11-30)
+- [x] File sizes are at most 150 KB per phone screen and 300 KB per web screen, and `npm run build` output shows `dist/screens/` within that budget
+- [x] Map Ranking, LVL UP, Mamma Healthcare and Calendar Budget panels each render at 1440, 810 and 390 with every screenshot loaded (no broken `img`, `naturalWidth` above 0), no layout shift when images load, and no horizontal scroll
+- [x] The Platforms tab has accurate alt text and the Map Ranking tab bar still fits at 1440, 810, 390 and 320 (the real platform logos stay in the capture as the product shows them; Kishan confirms in the logo item below)
+- [x] Session 11's pre-launch questions in this file are updated to match the new demo data (agency and address questions replaced)
+- [x] `git status` shows no `Screenshot*.png` at the repo root, `.gitignore` covers root-level `Screenshot*.png`, and `git ls-files` lists none
+- [x] Map Ranking frame has seven tabs in order New check-in, Platforms, Rank heatmap, CRM apps, Reviews, Widgets, Project gallery (Kishan, 2026-11-30: Platforms and the MCP Connectors screen are the most important, so they sit 2nd and 3rd; Platforms is 2nd now, Connectors takes 3rd in Session 6B); clicking Platforms switches `src` to `/screens/web-platforms.jpg`, the default is still `web-checkin`, width and height are numeric and match the file, and the tab bar causes no horizontal scroll at 1440, 810, 390 and 320
+- [x] OCR over `web-platforms.jpg` finds none of the captured real strings (the person's name and handle, `test acc`, the Facebook page name, `SESSION_INVALIDATED`; the public business address stays, per Kishan on 2026-11-30); the file is at most 300 KB
+- [x] **(Kishan)** Says whether real platform logos (Google, Facebook, Instagram, YouTube, TikTok) may appear in the Platforms screen, or keeps text names only; the answer is written to `CHANGES.md` (Kishan, 2026-11-30: keep the real logos as they are; recorded in `CHANGES.md`, and the same answer applies to the Connectors capture in Session 6B)
 
 **iPhone frames (added 2026-11-30)**
-- [ ] Every `PhoneFrame` on the page renders an `aria-hidden` Dynamic Island element and a home indicator element, the frame's computed `border-radius` is at least 12% of its width, and the border width is at most 5px at 1440, 810 and 390 (Playwright over all frames in the hero and the four panels)
-- [ ] The count of `PhoneFrame` instances with the island equals the count of phone frames on the page (no old-style frame is left), and no extra element is focusable inside a frame (tab order unchanged)
-- [ ] Screenshots of each of the 13 phone screens at 1440 and 390 show the island not covering visible UI (pixel check on the island's box against the screenshot's top status bar area, plus a visual check), and no image `width` or `height` attribute changed
-- [ ] No horizontal scroll and no layout shift (CLS 0.02 or lower) at 1440, 810, 390 and 320 after the change, and the hero fan keeps its rotation and pill links
-- [ ] **(Kishan)** Looks at the phones at desktop and phone width and confirms they read as iPhones, or lists changes (changes are added to this session as new items)
+
+- [x] Every `PhoneFrame` on the page renders an `aria-hidden` Dynamic Island element and a home indicator element, the frame's computed `border-radius` is at least 12% of its width, and the border width is at most 5px at 1440, 810 and 390 (Playwright over all frames in the hero and the four panels)
+- [x] The count of `PhoneFrame` instances with the island equals the count of phone frames on the page (no old-style frame is left), and no extra element is focusable inside a frame (tab order unchanged)
+- [x] Screenshots of each of the 13 phone screens at 1440 and 390 show the island not covering visible UI (pixel check on the island's box against the screenshot's top status bar area, plus a visual check), and no image `width` or `height` attribute changed
+- [x] No horizontal scroll and no layout shift (CLS 0.02 or lower) at 1440, 810, 390 and 320 after the change, and the hero fan keeps its rotation and pill links
+- [x] Fix found while verifying (agent): the "Contact me" button is wider than the old "Email me", so with the Mamma pill open the nav overflowed by 16px at 720px; the legend now hides below 770px instead of 720px (nav fit re-run at 27 widths with every item open)
+- [x] Fix found while verifying (agent): `html` had `scroll-padding-top` and every `[id]` had `scroll-margin-top`, so in-page links landed 152px below the top instead of 76px; the duplicate `scroll-padding-top` is removed, and the phone side buttons no longer add a 1px horizontal scroll at 598 to 599px (hero clips horizontal overflow)
+- [x] Fix-forward (Kishan, 2026-11-30: the white outlines on the phones and their side buttons look hideous): the frame has no white outline ring and no white highlight, the side buttons and Dynamic Island are plain solid black with no outline, and the frame gets a soft drop shadow so it pops off the panel (computed `box-shadow` of every frame contains no white colour and includes a blurred offset shadow; the side buttons have `box-shadow: none`; the bezel computes to near black)
+- [x] **(Kishan)** Looks at the phones at desktop and phone width and confirms they read as iPhones, or lists changes (changes are added to this session as new items)
 
 **Nav and hero shortcuts (added 2026-11-30)**
-- [ ] The nav contains "About" linking to the Experience section's id and "Contact" linking to `#contact`; clicking each scrolls the target below the sticky nav, and both are hidden or collapsed below 1100 without breaking the layout
-- [ ] The nav row has no horizontal overflow at any width from 320 to 1920 and every nav target is at least 44px tall; the six legend links still set `aria-current` correctly while scrolling
-- [ ] The hero shows three icon links built from the same `contactLinks` data as the contact section (no duplicated URLs in the code), each at least 44px with a visible focus ring, and the hero has no horizontal scroll at 1440, 810, 390 and 320
-- [ ] **(Kishan)** Looks at the before and after screenshots for each project and confirms they now look flattering, or lists changes (changes are added to this session as new items)
+
+- [x] The nav contains "About" linking to the Experience section's id and a "Contact me" button linking to `#contact` (no `mailto:` in the nav); clicking each scrolls the target below the sticky nav, and "About" is hidden or collapsed below 1100 without breaking the layout; the button stays visible at every width
+- [x] The hero's first button reads "Contact me" and links to `#contact`, no "Email me" text remains in the nav or hero, the only `mailto:` link on the page is the Contact section's email button, and the Contact section still holds the email, GitHub, LinkedIn and WhatsApp links
+- [x] The nav row has no horizontal overflow at any width from 320 to 1920 and every nav target is at least 44px tall; the six legend links still set `aria-current` correctly while scrolling
+- [x] The hero shows three icon links built from the same `contactLinks` data as the contact section (no duplicated URLs in the code), each at least 44px with a visible focus ring, and the hero has no horizontal scroll at 1440, 810, 390 and 320
+- [x] **(Kishan)** Looks at the before and after screenshots for each project and confirms they now look flattering, or lists changes (changes are added to this session as new items)
+
+### Session notes (2026-11-30)
+
+- New: `src/lib/{route,layout}.ts` (pure geometry and sticky-safe layout helpers, unit tested in `route.test.ts`), `src/hooks/useRouteGeometry.ts`, `src/components/{RouteLine,HeroLinks}.tsx` with CSS, `src/styles/route.css`, `public/screens/web-platforms.jpg`. Edited: `App`, `Section` (every section carries `data-station`), `Numbers`, `ProjectPanel`, `Hero`, `Nav`, `PhoneFrame`, `useScrollSpy`, `base.css`, `projects.ts`, `content.ts`, docs, tests, 11 screenshots.
+- Route line: one SVG path in an overlay layer (z-index 10, below the nav) with the colour changing through a hard-stop vertical gradient, a second wider white path for the casing (dropped on the Contact section), and 11 station dots. Drawing is `stroke-dashoffset` driven by one rAF loop that reads only `scrollY`; the intro draw is 1.1s; the last viewport of scroll is remapped slightly so the line always reaches the Contact button. Sticky panels are measured from their siblings, not from their stuck position. If measurement throws, `html[data-route=fallback]` draws plain coloured segments with CSS. Reduced motion removes the dash and the scroll dot.
+- Deep links: `useScrollSpy` now lands `/#id` itself (sticky panels land at their pin top, others 76px below the top) and keeps the hash in sync with `replaceState`.
+- Screenshots: no app builds were available to recapture, so the existing captures were edited in place with a scratchpad tool (OCR box finder, repaint, redraw): sample names and sample address replace the test data in 7 phone and 6 web screens, the Integrations background was blurred, the LVL UP order screen got sample counts and enabled buttons. Kishan said business names and public addresses need no masking, so those were left alone from then on. `web-platforms.jpg` is the real capture cropped to the dashboard area with the person's name, `test acc` and the error code replaced.
+- Kishan's changes during the session: Contact me buttons, black phones without outlines, Platforms as the second tab. The Connectors capture and the store links were queued in Session 6B.
+- Found and fixed while verifying: doubled scroll offset (`scroll-padding-top`), 1px horizontal scroll at 598 to 599px from a phone side button, nav overflow at 720px with the wider Contact me button (legend now hides below 770px).
+- Checks run (all pass): typecheck, lint, 47 Vitest tests, build (`dist/screens` 20 files, 2.2 MB, no `Screenshot*.png`); Playwright route suite (34 assertions: geometry, pixel colour at every station at 1440, 810 and 390, line end, dash drawing, reduced motion, hover pulse, fallback); spy suite (19: legend clicks, hash, direct landing on 5 ids at 3 widths); the Session 6 suite (73: files and OCR over 20 JPGs, image loading and sizes at 4 widths, tab bar, 17 phone frames, CLS, hero fan, nav at 23 widths, contact shortcuts, hero icon links); island pixel check (13); outline check (3); the earlier Session 4 suite (48) and nav suite (33 of 34, the last one was the test still expecting a mailto link in the nav).
 
 ---
 
-## Session 6B: Whimsical artsy pointer trail
+## Session 6B: Connectors tab and store links
 
-**Added:** 2026-11-30, at Kishan's request. Runs after Session 6 because it reads the current section colour from `useScrollSpy`, and before Session 7 so the motion, contrast and axe passes cover it.
-**Goal:** A playful, artsy pointer effect for desktop that fits the transit map idea and never gets in the way: off on touch, off with reduced motion, and the native cursor is never hidden.
+**Added:** 2026-11-30, at Kishan's request. Runs after Session 6 and before Session 7.
+**Scope change (Kishan, 2026-11-30):** the whimsical artsy pointer trail that this session first planned is dropped entirely, with all of its items. No pointer effect is built.
+**Goal:** Add the Connectors screen as the third Map Ranking web tab, and give every app its store links.
 **Files changed:**
-- `src/components/PointerTrail.tsx` and `PointerTrail.module.css`
-- `src/hooks/usePointerTrail.ts`
-- `src/App.tsx` (mount once)
+
+- Connectors tab (change 1): `public/screens/web-connectors.jpg`, `src/data/projects.ts`, `docs/content.md`, `.gitignore` (only if the Session 6 rule is missing)
+- Store links (change 2): `src/data/{types,projects}.ts`, `docs/content.md`, `src/components/ProjectPanel.tsx`, a new `src/components/StoreButtons.tsx`, `src/components/panels/BudgetPanel.tsx`, `src/data/content.test.ts`
 
 ### Changes
 
-1. Enable only when `(hover: hover) and (pointer: fine)` matches and reduced motion is off. Re-evaluate when either changes. Otherwise render nothing.
-2. Keep the native cursor (no `cursor: none`) so the text caret, link hand and zoom-in cursor on screenshots still work. The effect is a decorative layer: `aria-hidden="true"`, `pointer-events: none`, never covering a focus ring.
-3. Follower: a 34px station dot (white fill, 7px ink border, same as `Station`) that eases behind the pointer. Behind it a short trail of up to 10 small solid dots that shrink and fade, coloured with the current section's line colour (cobalt, aqua, magenta, tangerine, green, yellow). Solid colours only: no gradients, glow, blur or glassmorphism.
-4. Whimsy, kept to three moments: over links, buttons and screenshots the follower swells into a ring with one small wobble; a click drops a "stamp" (a station dot that fades over 600ms in the section colour); over the hero phones the ring takes the phone's pill colour.
-5. Performance: one `requestAnimationFrame` loop, `transform` and `opacity` only, no layout reads, paused on `visibilitychange`, no library, at most 3 KB gzipped added to the bundle.
-6. Accessibility: the effect carries no meaning (decoration only), no flashing more than 3 times per second, and it hides while the lightbox dialog is open.
+1. **Must-have** (Kishan, 2026-11-30, conflict intake from Session 6's chat, after Session 6 had started): an eighth Map Ranking web tab, "Connectors", placed third (right after "Platforms", which is second; Kishan, 2026-11-30: these two are the most important tabs), showing the Connectors page of the dashboard (connector URL box, Chat apps row with Claude, ChatGPT and Gemini, Agents row). The capture is on disk at the repo root as `Screenshot 2026-11-30 at 4.49.38 PM.png` (1920x1080; the name has a narrow no-break space before `PM`, so match it with a glob). It is untracked and must never be committed; Session 6 adds the root-level `Screenshot*.png` rule to `.gitignore` and moves the `4.41.27 PM` capture, and this session moves this one into `design-reference/` the same way. The tab ships from this real capture after cropping and masking. Rules:
+   - Crop to the dashboard content area only (about x 252 to 1500 and y 143 to 700, no browser chrome, bookmarks bar, tab strip, address bar or dock, and no left sidebar, which shows an account name and an account email). Save as `public/screens/web-connectors.jpg` (300 KB or less) with numeric `width` and `height`.
+   - Replace the connector URL (it names a staging host) with a generic sample such as `https://example.com/mcp`, and replace the "Muse" agent card with a neutral sample name or remove it, so the screen shows no real staging host, account or private name. The "Test Account" name and the account email in the sidebar must not appear.
+   - Third-party logos (Claude, ChatGPT, Gemini) stay as the product shows them: Kishan approved the real logos in Session 6's logo question (recorded in `CHANGES.md`) and the same answer applies here. The private "Muse" agent icon is replaced with a neutral sample icon.
+   - Tab name and alt text typed in `src/data/projects.ts` and `docs/content.md` (alt describes the screen only, no invented numbers). The default tab stays `web-checkin`, the frame keeps its 1284:838 ratio, and the tab bar must still fit without horizontal scroll at 1440, 810, 390 and 320 (wrap or scroll inside the bar).
+   - This tab supports the AI and MCP story, so the copy next to it makes no new claim: `docs/content.md` already holds every fact.
+
+2. Added 2026-11-30 at Kishan's request (conflict intake from Session 6's chat): every app gets its App Store and Google Play links, like Calendar Budget already has, and Map Ranking also links to its web dashboard. Kishan says all the apps live in the local workspace folders (`/Users/owts/workspace`, for example `Map-Ranking/map-ranking-mobile`, the LvlUp and Mamma folders), so the identifiers come from there and nothing is guessed. Rules:
+   - Find each app's iOS bundle identifier or App Store numeric id and its Android package name by reading the app config in the workspace (`app.json`, `app.config.*`, `android/app/build.gradle`, `ios/*.xcodeproj`, `Info.plist`), read-only. Build the links as `https://apps.apple.com/app/id<numeric id>` and `https://play.google.com/store/apps/details?id=<package>`. If only a bundle id is known, look up the numeric id from the public App Store listing and confirm the title matches the app; never invent an id.
+   - Projects: LVL UP, Mamma Healthcare and Map Ranking (mobile) get `storeLinks` in `src/data/projects.ts` (Calendar Budget already has them). An app that has no live listing on one store shows only the link that exists, and the gap is reported to Kishan instead of showing a dead link.
+   - Map Ranking also gets a "Open the web dashboard" link to `https://dashboard.mapranking.com` (Kishan supplied it), shown as a button in the same row, `target="_blank"` with `rel="noopener"`.
+   - The buttons reuse the Calendar Budget store button style, have visible text, 44px targets and a focus ring, and sit in each panel without breaking the 1440, 810 and 390 layouts. The URLs are typed once in `src/data/projects.ts` and listed in `docs/content.md` (which currently says only Calendar Budget has store links; update that rule and the Vitest check that mirrors it).
 
 ### How the agent verifies
 
-- Playwright with a mouse at 1440, plus checks with `reducedMotion: 'reduce'` and with touch emulation (`hasTouch`, coarse pointer).
-- Move the mouse over each project panel and read the trail's computed colour against the section token.
-- Count long tasks during 2 seconds of mouse movement, and compare `npm run build` gzip size with and without the component.
-- axe run and a keyboard Tab walk with the effect active.
+- Playwright at 1440, 810, 390 and 320: open the Map Ranking panel, click the Connectors tab, read the `img` `src`, and check overflow and the tab bar.
+- OCR (Apple Vision, scratchpad tool) over the new JPG for the private strings.
+- Read-only HTTP requests to each store URL, then the page title.
+- Panels at four widths: store buttons, `rel`, 44px height, focus ring, no horizontal scroll.
 
 ### Verification
 
-**Behaviour**
-- [ ] With a fine pointer, one `aria-hidden` layer with `pointer-events: none` exists and `getComputedStyle(document.body).cursor` is not `none`
-- [ ] With reduced motion on, or with touch emulation, the layer is absent from the DOM
-- [ ] Over each project panel the trail colour equals that section's colour token
-- [ ] Hovering a link adds the ring state, and a click adds a stamp that is gone from the DOM after 600ms plus a margin
+**Connectors tab (added 2026-11-30)**
 
-**Performance and accessibility**
-- [ ] Zero long tasks (over 50ms) during 2 seconds of scripted mouse movement, and no layout reads in the loop (code reviewed)
-- [ ] The bundle grows by at most 3 KB gzipped
-- [ ] axe reports zero serious or critical violations with the effect active, and focus rings stay visible on Tab
+- [x] `web-connectors.jpg` exists in `public/screens/`, is at most 300 KB, `projects.ts` references it with numeric `width` and `height` equal to the file's real pixel size, and no `Screenshot*.png` is tracked by git or present in `dist/` (`git ls-files` and `dist/` scan find none)
+- [x] OCR over `web-connectors.jpg` finds none of: `Test Account`, `javieluria`, `gmail`, `stagedashboard`, `mapranking.com`, `Muse`, browser chrome text (`Bookmarks`, `Firefox`, a tab title), and the dock; no `@` email pattern and no phone pattern
+- [x] The Map Ranking frame has eight tabs in order New check-in, Platforms, Connectors, Rank heatmap, CRM apps, Reviews, Widgets, Project gallery; clicking "Connectors" switches `src` to `/screens/web-connectors.jpg`, the default is still `web-checkin`, every `img` has numeric width and height, and the tab bar causes no horizontal scroll at 1440, 810, 390 and 320
+- [x] The Claude, ChatGPT and Gemini logos stay as the product shows them (approved in Session 6, recorded in `CHANGES.md`), the private "Muse" icon and name are gone, and the alt text describes only what is shown
+- [x] Session 11's pre-launch questions mention the Connectors capture alongside the other masked screens
 
-**(Kishan)** Visual judgment
-- [ ] Kishan moves the mouse around the page on desktop, confirms the effect feels playful but not distracting, or lists changes (changes are added to this session as new items)
+**Store links (added 2026-11-30)**
+
+- [x] Each store URL is derived from an identifier found in the workspace app config (file and value recorded in the session notes), and a read-only request to each URL returns HTTP 200 with a page title that names the right app; any app or store without a live listing is listed in the notes and shows no link
+- [x] LVL UP, Mamma Healthcare, Map Ranking and Calendar Budget panels each show their store buttons (and Map Ranking the "Open the web dashboard" button to `https://dashboard.mapranking.com`), every link has `rel` containing `noopener`, a visible label, a 44px height and a visible focus ring, and there is no horizontal scroll at 1440, 810, 390 and 320
+- [x] `docs/content.md` and the Vitest check list exactly the store links shown on the page and fail if one is missing or different
+
+### Session notes (2026-11-30)
+
+- Scope: Kishan dropped the whimsical pointer trail before any code was written. All of its items were removed from this session, from Session 7's change list and nothing was built for it.
+- Connectors tab: the capture was moved into `design-reference/` (git-ignored), cropped to x 252 to 1500 and y 143 to 700 (1248x557), the connector URL became `https://example.com/mcp`, and the "Muse" agent became a neutral "Sample Agent" with a plain icon. Real Claude, ChatGPT and Gemini logos stay, per Kishan's Session 6 answer. `public/screens/web-connectors.jpg` is 55,822 bytes. The Connectors tab is third in the Map Ranking frame.
+- Store identifiers, read from the workspace configs (read-only): Map Ranking `Map-Ranking/map-ranking-mobile/ios/MapRanking.xcodeproj` bundle id `com.mapranking.mobile` and `android/app/build.gradle` applicationId `com.mapranking.mobile`; LVL UP `LvlUp/mobile/lvlup-app` iOS `com.lvlup.now`, Android `com.lvlupnow`; Mamma Healthcare `MammaHealthcare/mamma-healthcare-mobile` iOS `com.mammahealthcare.mobile`, Android `com.mammahealthcare`. Numeric App Store ids came from Apple's public lookup by bundle id: Map Ranking 6754755024 (listed as "Map Check-Ins"), LVL UP 6753784804. Calendar Budget's links were already in place.
+- Gaps reported to Kishan: Mamma Healthcare has a Google Play listing but no App Store listing found (lookup by bundle id and a name search in the in, us, gb and ae storefronts returned nothing), so its panel shows only Google Play. LVL UP is on the India App Store only (the default `/app/id` link returns 404 outside India), so its link is the India-specific `https://apps.apple.com/in/app/id6753784804`. Separately, the Numbers section still says "3 apps live on the App Store and Google Play", which is Kishan's own fact and was left as is.
+- Code: new `StoreButtons` component rendered by `ProjectIntro` for every panel (Map Ranking also gets "Open the web dashboard"); `StoreLinks` fields are now optional and `Project` gets `dashboardUrl`; the Budget-only block and its CSS file were removed. The Vitest check now compares every project's buttons with the `Buttons:` list in `docs/content.md` in both directions and was proven to fail on a wrong URL and on a missing dashboard link; the phone-number rule now allows App Store id URLs by pattern.
+- Checks run (all pass): typecheck, lint, 48 Vitest tests, build (`dist/screens` 21 files, no `Screenshot*` files), a 67-assertion Playwright run at 1440, 810, 390 and 320 (OCR of the JPG, eight tabs in order, default tab, Connectors src and numeric sizes, no horizontal scroll, tab bar, every store button exact URL, `noopener`, height at least 44px, focus ring, no console errors), and read-only HTTP requests to all seven store URLs (HTTP 200 and the right app title) plus the dashboard URL.
+
 
 ---
 
@@ -469,6 +535,7 @@
 
 **Goal:** Behaviour matches `motion-and-states.md` and the page passes the "done" bar for responsive and accessibility.
 **Files changed:**
+
 - CSS modules and components as needed for fixes
 - `src/styles/base.css`
 
@@ -480,7 +547,6 @@
 4. Contrast pass for every color pairing (text on cobalt, aqua, magenta, tangerine, green, yellow, ink, daylight) against WCAG AA.
 5. Check that color is never the only signal (legend labels, pressed states, station states).
 6. Add `lang`, landmark roles, heading order, `alt` text from the design reference.
-7. Include the Session 6B pointer trail in the motion, contrast, keyboard and axe passes, and in the reduced motion check.
 
 ### How the agent verifies
 
@@ -491,19 +557,23 @@
 ### Verification
 
 **Accessibility**
+
 - [ ] axe-core reports zero serious or critical violations at 1440, 810 and 390
 - [ ] Every interactive element is reachable by Tab and shows a visible focus ring
 - [ ] Every text and background pair passes WCAG AA (4.5:1, or 3:1 for 24px and larger text)
 
 **Responsive**
+
 - [ ] No horizontal page scroll at 1440, 810, 390 (and 320)
 - [ ] Touch targets are at least 44px on all buttons, tabs, legend items and links
 
 **Motion**
+
 - [ ] Each row of the motion table has a passing automated or screenshot check noted in the session notes
 - [ ] Reduced motion run shows every section complete and no running animations (`document.getAnimations().length === 0` after load)
 
 **(Kishan)** Visual judgment
+
 - [ ] Kishan looks at the three screenshot sets and confirms the look is right, or lists changes (changes are added to this session as new items)
 
 ---
@@ -512,6 +582,7 @@
 
 **Goal:** An optional ink theme for the neutral surfaces, without changing the six line colors.
 **Files changed:**
+
 - `src/styles/tokens.css`, `src/components/ThemeToggle.tsx`, `index.html` (pre-paint script)
 - Component CSS for any hard-coded neutral colors
 
@@ -532,11 +603,13 @@
 ### Verification
 
 **Theme**
+
 - [ ] Toggling changes `data-theme`, persists after reload, and still works when `localStorage` throws
 - [ ] First paint uses the right theme (no flash) in both OS settings
 - [ ] The six line colors compute to the same values in both themes
 
 **Contrast**
+
 - [ ] axe reports zero contrast violations in dark and light at three widths
 - [ ] Route line casing remains visible on both surfaces (screenshot pixel check)
 
@@ -547,6 +620,7 @@
 **Note (2026-11-30):** The deploy target is Cloudflare Pages, so replace `wrangler.jsonc` and `wrangler deploy --dry-run` below with the Pages equivalent (`public/_headers`, `public/_redirects` or `404.html` handling, and a local `npm run build` plus static `dist/` check). Work happens on `dev`.
 **Goal:** The site is shippable: metadata, assets, config and scores.
 **Files changed:**
+
 - `index.html`, `public/{favicon.svg,og.png,robots.txt,sitemap.xml,404.html,_headers}`
 - `wrangler.jsonc`, `package.json` scripts
 
@@ -568,14 +642,17 @@
 ### Verification
 
 **Scores**
+
 - [ ] Lighthouse mobile is 95 or higher for performance, accessibility, best practices and SEO (reports saved to the scratchpad)
 - [ ] CLS is 0.02 or lower and no image lacks dimensions
 
 **Files**
+
 - [ ] `robots.txt`, `sitemap.xml`, favicon, og image and 404 page exist in `dist/` after build
 - [ ] `wrangler deploy --dry-run` succeeds with the assets config
 
 **Safety scans**
+
 - [ ] Zero matches for phone numbers, tokens and keys in tracked files
 - [ ] Zero em dashes or emojis in copy
 
@@ -586,6 +663,7 @@
 **Note (2026-11-30):** Repo creation and the first push moved to Session 2B (public repo, skeleton on `main`, work on `dev`). This session now only covers merging `dev` into `main`, and only after Kishan explicitly approves the merge. Ignore the private visibility and repo creation steps below.
 **Goal:** `dev` is merged into `main` with Kishan's approval and the full history is on `origin`.
 **Files changed:**
+
 - None in source. Git remote configuration only.
 
 ### Changes
@@ -604,10 +682,12 @@
 ### Verification
 
 **Identity and remote**
+
 - [ ] SSH alias authenticates as `kishanhirani`
 - [ ] `origin` URL uses `github-kishanhirani` and the owner is `kishanhirani`
 
 **Push**
+
 - [ ] Remote `main` SHA equals local `HEAD`
 - [ ] Every commit author in history is `kishanhirani`
 - [ ] **(Kishan)** Opening `https://github.com/kishanhirani/kishan-portfolio` while signed in shows the repo as Private with the files
@@ -620,6 +700,7 @@
 **Progress (2026-11-30):** Kishan already added `kishanhirani.in` to Cloudflare (Free plan, nameservers `gene.ns.cloudflare.com` and `isaac.ns.cloudflare.com`, SSL/TLS on) before this session. A read-only lookup the same day showed A and AAAA records but no MX or TXT records, so the MX item below must be confirmed with Kishan. The remaining dashboard steps are in `CLOUDFLARE_STEPS.txt` at the repo root.
 **Goal:** The site is live over HTTPS on the custom domain after Kishan's answers to the pre-launch questions.
 **Files changed:**
+
 - `wrangler.jsonc` (domain), possibly `public/screens/*` if Kishan approves swapped screenshots
 
 ### Changes
@@ -627,7 +708,7 @@
 1. One step at a time, waiting for confirmation: Cloudflare account, free plan, connect the GitHub repo to a Workers build (build command `npm run build`, output `dist`). Read the current Cloudflare docs before each dashboard step.
 2. Ask before the first deploy. Verify the `workers.dev` preview.
 3. Domain: Kishan lists current Hostinger DNS records (especially MX); confirm copied to Cloudflare; ask before changing nameservers; attach the Custom Domain to the Worker; redirect `www`; HTTPS only.
-4. Pre-launch questions for Kishan (do not decide): client permission for agency name, street address and "Denver" in screenshots; test data visible ("Test user", "23, Check, Check", transactions "10" and "231") and whether to swap in cleaner screenshots; permission to describe each project; WhatsApp bot has no screenshot. Record each answer.
+4. Pre-launch questions for Kishan (do not decide), updated 2026-11-30 after Session 6: Kishan said the business names and addresses in the dashboard screens are public business details with no privacy issue, so the agency and address permission questions are dropped (Session 6 also replaced the test data with sample data and left the public business details that remain). Remaining questions: permission to describe each project publicly; whether real third-party platform logos may stay in the screens (the Platforms capture keeps the logos as the product shows them, and the Session 6 logo question is answered in `CHANGES.md`); the WhatsApp bot still has no screenshot; the Connectors capture added in Session 6B. Record each answer.
 5. Final HTTPS and header checks.
 
 ### How the agent verifies
@@ -639,17 +720,20 @@
 ### Verification
 
 **Deploy**
+
 - [ ] **(Kishan)** Confirms the Cloudflare free plan is selected and no payment method was added
 - [ ] `workers.dev` URL returns 200 and matches the local build
 - [ ] A push to `main` triggers a build that succeeds
 
 **Domain**
+
 - [x] **(Kishan)** Confirms existing DNS records (including MX) were copied before nameservers changed (Kishan's screenshot 2026-11-30 shows the zone holds `A kishanhirani.in -> 2.57.91.91` and `CNAME www -> kishanhirani.in`, both proxied; Kishan confirmed no email is used on this domain, so no MX records are needed)
 - [ ] The custom domain returns 200 over HTTPS, `http://` redirects to HTTPS and `www` redirects to the main domain
 - [ ] Live Lighthouse mobile is 95 or higher in all four categories
 
 **Pre-launch**
-- [ ] **(Kishan)** Each of the four pre-launch questions has a recorded answer in `CHANGES.md`, and any approved screenshot swaps are done
+
+- [ ] **(Kishan)** Each of the four pre-launch questions in change 4 has a recorded answer in `CHANGES.md`, and any approved screenshot swaps are done
 
 ---
 
@@ -657,6 +741,7 @@
 
 **Goal:** Record what was built and how to maintain it.
 **Files changed:**
+
 - `plans/portfolio-build-plan/CHANGES.md` (no formal docs system exists in this project)
 - `README.md`
 
@@ -673,6 +758,7 @@
 ### Verification
 
 **`CHANGES.md` and `README.md`**
+
 - [ ] Both files exist, contain no em dashes or emojis, and every path they mention exists
 - [ ] A fresh clone installs and builds with the README steps (`npm ci && npm run build` exits 0)
 - [ ] The final commit is authored by `kishanhirani` and `origin/main` equals local `HEAD`

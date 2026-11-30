@@ -5,7 +5,7 @@ import styles from './Native.module.css'
 
 export function Native() {
   return (
-    <Section id="native" tone="yellow" labelledBy="native-title">
+    <Section station="yellow" id="native" tone="yellow" labelledBy="native-title">
       <div className={styles.cols}>
         <div className={styles.head}>
           <SectionTitle id="native-title">{native.title}</SectionTitle>

@@ -3,6 +3,7 @@ import type { Fact, Project, Shot } from '../data/types.ts'
 import { useStickyTop } from '../hooks/useStickyTop.ts'
 import { Badge } from './Badge.tsx'
 import { PhoneFrame } from './PhoneFrame.tsx'
+import { StoreButtons } from './StoreButtons.tsx'
 import styles from './ProjectPanel.module.css'
 
 type Area = 'full' | 'text' | 'shots'
@@ -32,7 +33,7 @@ export function ProjectPanel({ project, pinTop, titleSize, layout = 'stacked', c
   } as CSSProperties
 
   return (
-    <section ref={ref} id={project.id} className={styles.panel} style={style} aria-labelledby={`${project.id}-title`}>
+    <section ref={ref} id={project.id} data-station={project.colorToken} className={styles.panel} style={style} aria-labelledby={`${project.id}-title`}>
       <div className={`${styles.cols} ${styles[layout]}`}>{children}</div>
     </section>
   )
@@ -66,6 +67,7 @@ export function ProjectIntro({ project, area = 'full', children }: ProjectIntroP
       </h2>
       <p className={styles.lead}>{project.lead}</p>
       {children}
+      <StoreButtons project={project} />
     </div>
   )
 }

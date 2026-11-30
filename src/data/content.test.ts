@@ -10,6 +10,7 @@ const EMOJI = /\p{Extended_Pictographic}/u
 const PHONE = /(?:\+?\d[\s().-]?){9,}/
 const LONG_DIGITS = /\d{9,}/
 const APPROVED_WHATSAPP = 'https://wa.me/919408088399'
+const APP_STORE_URL = /^https:\/\/apps\.apple\.com\/(?:in\/)?app\/id\d+$/
 
 function collectStrings(value: unknown, out: string[] = []): string[] {
   if (typeof value === 'string') out.push(value)
@@ -93,9 +94,11 @@ describe('copy hygiene', () => {
     expect(strings.filter((s) => PHONE.test(s))).toEqual([])
   })
 
-  it('allows exactly one phone number, the approved WhatsApp link, plus the App Store id', () => {
+  it('allows exactly one phone number, the approved WhatsApp link, plus App Store ids', () => {
     const urls = collectStrings(allData).filter((s) => s.startsWith('http') && LONG_DIGITS.test(s))
-    expect(urls.sort()).toEqual([APPROVED_WHATSAPP, 'https://apps.apple.com/app/id1437594497'].sort())
+    const appStoreIds = urls.filter((url) => APP_STORE_URL.test(url))
+    expect(urls.filter((url) => !APP_STORE_URL.test(url))).toEqual([APPROVED_WHATSAPP])
+    expect(appStoreIds.sort()).toEqual(projects.flatMap((p) => (p.storeLinks?.appStore ? [p.storeLinks.appStore] : [])).sort())
   })
 })
 
@@ -161,6 +164,8 @@ describe('projects match content.md', () => {
     expect(ranking.webTabs?.map((t) => t.name).join(', ')).toBe(field(section('Map Ranking'), 'Tabs'))
     expect(ranking.webTabs?.map((t) => t.id)).toEqual([
       'web-checkin',
+      'web-platforms',
+      'web-connectors',
       'web-heatmap',
       'web-apps',
       'web-reviews',
@@ -170,12 +175,31 @@ describe('projects match content.md', () => {
     expect(ranking.defaultWebTabId).toBe('web-checkin')
   })
 
-  it('Calendar Budget store links match', () => {
-    const lines = section('Calendar Budget')
-    const url = (label: string) => lines.find((l) => l.startsWith(`- ${label}: `))?.slice(label.length + 4)
-    const budget = projects[3]
-    expect(budget.storeLinks?.appStore).toBe(url('App Store'))
-    expect(budget.storeLinks?.googlePlay).toBe(url('Google Play'))
+  it('store and dashboard buttons match the Buttons list in content.md', () => {
+    for (const project of projects) {
+      const lines = section(headings[project.id])
+      const start = lines.findIndex((l) => l.startsWith('Buttons:'))
+      const listed = new Map<string, string>()
+      if (start !== -1) {
+        for (const line of lines.slice(start + 1)) {
+          if (!line.startsWith('- ')) {
+            if (line.trim() === '') continue
+            break
+          }
+          const [label, ...rest] = line.slice(2).split(': ')
+          listed.set(label, rest.join(': '))
+        }
+      }
+      expect(project.storeLinks?.appStore).toBe(listed.get('App Store'))
+      expect(project.storeLinks?.googlePlay).toBe(listed.get('Google Play'))
+      expect(project.dashboardUrl).toBe(listed.get('Web dashboard'))
+    }
+  })
+
+  it('only Mamma Healthcare lacks an App Store link, because no listing exists', () => {
+    expect(projects.filter((p) => !p.storeLinks?.appStore).map((p) => p.id)).toEqual(['mamma'])
+    expect(projects.every((p) => p.storeLinks?.googlePlay)).toBe(true)
+    expect(projects.filter((p) => p.dashboardUrl).map((p) => p.id)).toEqual(['ranking'])
   })
 
   it('hero phones link to the four project anchors', () => {
@@ -196,7 +220,7 @@ describe('other sections match content.md', () => {
     const lines = section('Hero')
     expect(lines).toContain(`- Line: ${hero.line}`)
     expect(lines).toContain(`- Location: ${hero.location}`)
-    expect(lines).toContain(`- Buttons: "${hero.emailButton}", "${hero.workButton}"`)
+    expect(lines).toContain(`- Buttons: "${hero.contactButton}", "${hero.workButton}"`)
   })
 
   it('numbers match', () => {

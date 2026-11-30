@@ -3,7 +3,7 @@ import styles from './Numbers.module.css'
 
 export function Numbers() {
   return (
-    <section className={styles.numbers} aria-labelledby="numbers-title">
+    <section data-station="cobalt" className={styles.numbers} aria-labelledby="numbers-title">
       <div className={styles.wrap}>
         <h2 id="numbers-title" className={styles.title}>
           {numbersTitle}

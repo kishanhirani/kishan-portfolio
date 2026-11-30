@@ -2,12 +2,13 @@ import { hero, meta } from '../data/content.ts'
 import { heroPhones } from '../data/projects.ts'
 import { Badge } from './Badge.tsx'
 import { Button } from './Button.tsx'
+import { HeroLinks } from './HeroLinks.tsx'
 import styles from './Hero.module.css'
 import { PhoneFrame } from './PhoneFrame.tsx'
 
 export function Hero() {
   return (
-    <section id="top" className={styles.hero} aria-labelledby="hero-title">
+    <section id="top" data-route-hero className={styles.hero} aria-labelledby="hero-title">
       <div className={styles.wrap}>
         <div className={styles.grid}>
           <div className={styles.intro}>
@@ -19,11 +20,12 @@ export function Hero() {
             <p className={styles.lead}>{hero.line}</p>
             <p>{hero.location}</p>
             <div className={styles.actions}>
-              <Button href={meta.mailto}>{hero.emailButton}</Button>
+              <Button href="#contact">{hero.contactButton}</Button>
               <Button href="#ranking" variant="ghost">
                 {hero.workButton}
               </Button>
             </div>
+            <HeroLinks />
           </div>
           <div className={styles.fan} role="group" aria-label="Four apps I work on">
             {heroPhones.map((phone) => (
@@ -39,7 +41,7 @@ export function Hero() {
           </div>
         </div>
         <div className={styles.start} aria-hidden="true">
-          <span className={styles.terminus} />
+          <span className={styles.terminus} data-route-start />
         </div>
       </div>
     </section>

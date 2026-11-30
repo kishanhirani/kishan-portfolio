@@ -5,7 +5,7 @@ import styles from './Experience.module.css'
 
 export function Experience() {
   return (
-    <Section tone="daylight" labelledBy="experience-title">
+    <Section id="experience" station="ink" tone="daylight" labelledBy="experience-title">
       <SectionTitle id="experience-title">{experienceTitle}</SectionTitle>
       <ol className={styles.timeline}>
         {experience.map((entry, index) => (

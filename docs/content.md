@@ -8,7 +8,7 @@
 ## Hero
 - Line: I build production apps end to end, from native iOS and Android modules to the APIs, billing and web dashboards behind them.
 - Location: Rajkot, Gujarat, India. Available to work fully remote.
-- Buttons: "Email me", "See the work"
+- Buttons: "Contact me", "See the work"
 
 ## Numbers. Title: "The route so far"
 - 9+ : apps and services built from scratch
@@ -29,7 +29,13 @@ Lead: Local SEO SaaS: rank heatmaps, reviews, social publishing, white label.
 - **CRM import:** Resumable jobs bringing past jobs and photos from ServiceTitan, Housecall Pro, Jobber and CompanyCam.
 - **Web:** React dashboard with map heatmaps, a white-label report builder and embeddable widgets.
 
-Tabs: New check-in, Rank heatmap, CRM apps, Reviews, Widgets, Project gallery
+Tabs: New check-in, Platforms, Connectors, Rank heatmap, CRM apps, Reviews, Widgets, Project gallery
+
+Buttons:
+- App Store: https://apps.apple.com/app/id6754755024
+- Google Play: https://play.google.com/store/apps/details?id=com.mapranking.mobile
+- Web dashboard: https://dashboard.mapranking.com
+
 Captions: Check-ins, Add platforms, Settings
 
 ## LVL UP
@@ -39,6 +45,10 @@ Lead: Water-can home delivery: customer app, API and admin dashboard.
 - Server-driven WhatsApp bot: 20 customer flows, 20 Meta-approved templates, payment links, support queue and funnel analytics.
 - Scheduled delivery with service-area capacity rules; safer cart and payment totals.
 
+Buttons:
+- App Store: https://apps.apple.com/in/app/id6753784804
+- Google Play: https://play.google.com/store/apps/details?id=com.lvlupnow
+
 Captions: Home and deals, Order cans, Refer a friend
 
 ## Mamma Healthcare
@@ -46,6 +56,9 @@ Badge: Nov 2025 to present. Built from scratch.
 Lead: Physiotherapy-at-home marketplace.
 - One React Native app for clients, providers and doctors: multi-slot booking, Razorpay, push, biometrics, multiple languages.
 - Node.js backend and React admin: timed provider offers, referral commissions with tax, consent and invoice PDFs.
+
+Buttons:
+- Google Play: https://play.google.com/store/apps/details?id=com.mammahealthcare
 
 Captions: Sign in by role, Appointments, Provider setup, New order offer
 

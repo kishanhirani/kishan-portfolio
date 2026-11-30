@@ -1,0 +1,48 @@
+.route-page {
+  position: relative;
+}
+
+[data-station='cobalt'] {
+  --route-c: var(--cobalt);
+}
+
+[data-station='aqua'] {
+  --route-c: var(--aqua);
+}
+
+[data-station='magenta'] {
+  --route-c: var(--magenta);
+}
+
+[data-station='tangerine'] {
+  --route-c: var(--tangerine);
+}
+
+[data-station='green'] {
+  --route-c: var(--green);
+}
+
+[data-station='yellow'] {
+  --route-c: var(--yellow);
+}
+
+[data-station='ink'] {
+  --route-c: var(--ink);
+}
+
+[data-station='white'] {
+  --route-c: var(--white);
+}
+
+html[data-route='fallback'] [data-station] {
+  background-image:
+    linear-gradient(var(--route-c), var(--route-c)),
+    linear-gradient(var(--white), var(--white)) !important;
+  background-repeat: no-repeat !important;
+  background-size:
+    var(--lw) 100%,
+    calc(var(--lw) + var(--casing) * 2) 100% !important;
+  background-position:
+    calc(var(--rx) - var(--lw) / 2) 0,
+    calc(var(--rx) - var(--lw) / 2 - var(--casing)) 0 !important;
+}

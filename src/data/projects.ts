@@ -28,6 +28,26 @@ const rankingWebTabs: WebTab[] = [
     screen: webScreen('web-checkin', 'Web dashboard: new check-in with live preview for each platform', 1600, 722),
   },
   {
+    id: 'web-platforms',
+    name: 'Platforms',
+    screen: webScreen(
+      'web-platforms',
+      'Web dashboard: platform integrations with Website Widget, Google Business Profile, Facebook, Instagram, YouTube and TikTok cards',
+      1248,
+      747,
+    ),
+  },
+  {
+    id: 'web-connectors',
+    name: 'Connectors',
+    screen: webScreen(
+      'web-connectors',
+      'Web dashboard: connectors page with a connector URL, Claude, ChatGPT and Gemini chat apps, and an agents row',
+      1248,
+      557,
+    ),
+  },
+  {
     id: 'web-heatmap',
     name: 'Rank heatmap',
     screen: webScreen('web-heatmap', 'Web dashboard: local ranking heatmap with average rank and market share', 1284, 838),
@@ -111,6 +131,11 @@ export const projects: Project[] = [
     ],
     webTabs: rankingWebTabs,
     defaultWebTabId: 'web-checkin',
+    storeLinks: {
+      appStore: 'https://apps.apple.com/app/id6754755024',
+      googlePlay: 'https://play.google.com/store/apps/details?id=com.mapranking.mobile',
+    },
+    dashboardUrl: 'https://dashboard.mapranking.com',
   },
   {
     id: 'lvlup',
@@ -134,6 +159,10 @@ export const projects: Project[] = [
       shot('lv-order', 'Ordering water cans', 1298, 'Order cans'),
       shot('lv-refer', 'Referral rewards', 1298, 'Refer a friend'),
     ],
+    storeLinks: {
+      appStore: 'https://apps.apple.com/in/app/id6753784804',
+      googlePlay: 'https://play.google.com/store/apps/details?id=com.lvlupnow',
+    },
   },
   {
     id: 'mamma',
@@ -157,6 +186,9 @@ export const projects: Project[] = [
       shot('mm-services', 'Therapist choosing services', 1237, 'Provider setup'),
       shot('mm-order', 'New order with accept and reject', 1237, 'New order offer'),
     ],
+    storeLinks: {
+      googlePlay: 'https://play.google.com/store/apps/details?id=com.mammahealthcare',
+    },
   },
   {
     id: 'budget',

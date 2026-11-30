@@ -9,6 +9,7 @@ import { Native } from './components/Native.tsx'
 import { Nav } from './components/Nav.tsx'
 import { Numbers } from './components/Numbers.tsx'
 import { ProjectPanels } from './components/ProjectPanels.tsx'
+import { RouteLine } from './components/RouteLine.tsx'
 import { Skills } from './components/Skills.tsx'
 import { Ticker } from './components/Ticker.tsx'
 import { navItems } from './data/nav.ts'
@@ -21,20 +22,23 @@ export default function App() {
 
   return (
     <LightboxProvider>
-      <Nav activeId={activeId} />
-      <main>
-        <Hero />
-        <Numbers />
-        <Ticker />
-        <ProjectPanels />
-        <AlsoMade />
-        <AiMcp />
-        <Native />
-        <Experience />
-        <Skills />
-        <HowIWork />
-      </main>
-      <Contact />
+      <div className="route-page">
+        <RouteLine />
+        <Nav activeId={activeId} />
+        <main>
+          <Hero />
+          <Numbers />
+          <Ticker />
+          <ProjectPanels />
+          <AlsoMade />
+          <AiMcp />
+          <Native />
+          <Experience />
+          <Skills />
+          <HowIWork />
+        </main>
+        <Contact />
+      </div>
     </LightboxProvider>
   )
 }

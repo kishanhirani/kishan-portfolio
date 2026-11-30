@@ -8,3 +8,5 @@ export const navItems: NavItem[] = [
   { id: 'ai', label: 'AI and MCP', href: '#ai', colorToken: 'green', textOn: 'ink' },
   { id: 'native', label: 'Native work', href: '#native', colorToken: 'yellow', textOn: 'ink' },
 ]
+
+export const aboutLink = { label: 'About', href: '#experience' }

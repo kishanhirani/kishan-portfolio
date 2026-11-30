@@ -7,13 +7,24 @@ interface PhoneFrameProps {
   screen: Screen
   caption?: ReactNode
   loading?: 'eager' | 'lazy'
-  size?: 'default' | 'small'
   enlargeable?: boolean
 }
 
-export function PhoneFrame({ screen, caption, loading = 'lazy', size = 'default', enlargeable = true }: PhoneFrameProps) {
+function DeviceParts() {
+  return (
+    <>
+      <span className={styles.island} aria-hidden="true" data-phone-island />
+      <span className={styles.indicator} aria-hidden="true" data-phone-indicator />
+      <span className={`${styles.side} ${styles.silent}`} aria-hidden="true" />
+      <span className={`${styles.side} ${styles.volumeUp}`} aria-hidden="true" />
+      <span className={`${styles.side} ${styles.volumeDown}`} aria-hidden="true" />
+      <span className={`${styles.side} ${styles.power}`} aria-hidden="true" />
+    </>
+  )
+}
+
+export function PhoneFrame({ screen, caption, loading = 'lazy', enlargeable = true }: PhoneFrameProps) {
   const { open } = useLightbox()
-  const frameClass = `${styles.frame} ${size === 'small' ? styles.small : ''}`
 
   const image = (
     <img
@@ -32,15 +43,20 @@ export function PhoneFrame({ screen, caption, loading = 'lazy', size = 'default'
       {enlargeable ? (
         <button
           type="button"
-          className={`${frameClass} ${styles.trigger}`}
+          className={`${styles.frame} ${styles.trigger}`}
           aria-haspopup="dialog"
           aria-label={`Enlarge screenshot: ${screen.alt}`}
+          data-phone-frame
           onClick={(event) => open(screen, event.currentTarget)}
         >
           {image}
+          <DeviceParts />
         </button>
       ) : (
-        <div className={frameClass}>{image}</div>
+        <div className={styles.frame} data-phone-frame>
+          {image}
+          <DeviceParts />
+        </div>
       )}
       {caption && <figcaption className={styles.caption}>{caption}</figcaption>}
     </figure>

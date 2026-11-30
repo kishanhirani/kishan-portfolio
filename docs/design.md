@@ -53,7 +53,7 @@ Project names are larger and fluid (about 36 to 92px).
 
 ## Sections, in order
 1. **Nav** (sticky, white, 76px): name, six color line legend (Ranking, LVL UP, Mamma, Budget, AI, Native),
-   "Email me". Tablet shows color bars only. Phone shows name and "Email me".
+   "Contact me" (jumps to the Contact section). Tablet shows color bars only. Phone shows name and "Contact me".
 2. **Hero** (daylight): left 5 columns text, right 7 columns four phones fanned and slightly rotated,
    each with a line color pill that links to its project. Phones: `mr-home`, `lv-home`, `mm-home`, `cb-calendar`.
    No gridded rank map here.

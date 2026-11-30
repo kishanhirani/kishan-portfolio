@@ -1,5 +1,6 @@
 .hero {
   position: relative;
+  overflow-x: clip;
   padding: 56px var(--pr) 0 var(--pl);
   background: var(--daylight);
 }
@@ -169,8 +170,6 @@
   }
 
   .fan {
-    --phone-border: 4px;
-    --phone-radius: 18px;
     --badge-pad: 4px;
     --badge-max: calc(100% - 14px);
     --badge-size: 12px;

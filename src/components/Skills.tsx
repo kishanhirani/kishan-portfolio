@@ -4,7 +4,7 @@ import styles from './Skills.module.css'
 
 export function Skills() {
   return (
-    <Section tone="white" labelledBy="skills-title">
+    <Section station="ink" tone="white" labelledBy="skills-title">
       <SectionTitle id="skills-title">{skillsTitle}</SectionTitle>
       <ul className={styles.rows}>
         {skills.map((group) => (

@@ -4,7 +4,7 @@ import styles from './HowIWork.module.css'
 
 export function HowIWork() {
   return (
-    <Section tone="daylight" labelledBy="how-title">
+    <Section station="ink" tone="daylight" labelledBy="how-title">
       <SectionTitle id="how-title">{howIWork.title}</SectionTitle>
       <ul className={styles.cards}>
         {howIWork.cards.map((card) => (

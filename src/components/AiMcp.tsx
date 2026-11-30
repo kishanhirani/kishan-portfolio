@@ -11,7 +11,7 @@ export function AiMcp() {
   const finished = lit >= active.steps.length
 
   return (
-    <Section id="ai" tone="green" labelledBy="ai-title">
+    <Section station="green" id="ai" tone="green" labelledBy="ai-title">
       <div className={styles.cols}>
         <div className={styles.head}>
           <SectionTitle id="ai-title">{ai.title}</SectionTitle>

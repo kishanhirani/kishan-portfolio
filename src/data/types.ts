@@ -29,8 +29,8 @@ export interface Fact {
 }
 
 export interface StoreLinks {
-  appStore: string
-  googlePlay: string
+  appStore?: string
+  googlePlay?: string
 }
 
 export interface Project {
@@ -46,6 +46,7 @@ export interface Project {
   webTabs?: WebTab[]
   defaultWebTabId?: string
   storeLinks?: StoreLinks
+  dashboardUrl?: string
 }
 
 export interface HeroPhone {

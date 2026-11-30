@@ -6,12 +6,12 @@ import styles from './Contact.module.css'
 
 export function Contact() {
   return (
-    <Section as="footer" id="contact" tone="ink" labelledBy="contact-title">
+    <Section station="white" as="footer" id="contact" tone="ink" labelledBy="contact-title">
       <div className={styles.stack}>
         <h2 id="contact-title" className={styles.title}>
           {contact.title}
         </h2>
-        <div className={styles.end}>
+        <div className={styles.end} data-route-end>
           <Button href={meta.mailto} variant="light" size="lg">
             {contact.buttonLabel}
           </Button>

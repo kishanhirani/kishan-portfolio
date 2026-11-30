@@ -1,0 +1,46 @@
+.layer {
+  --stn: 34px;
+  --stn-border: 7px;
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  max-width: none;
+}
+
+.layer .station {
+  position: absolute;
+  width: var(--stn);
+  height: var(--stn);
+  border-width: var(--stn-border);
+  pointer-events: auto;
+}
+
+.dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
+  border: 5px solid var(--white);
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: 0 0 0 3px var(--ink);
+  will-change: transform;
+}
+
+@media (max-width: 599px) {
+  .layer {
+    --stn: 24px;
+    --stn-border: 5px;
+  }
+}
