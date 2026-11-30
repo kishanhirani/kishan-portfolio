@@ -11,7 +11,6 @@ export function Numbers() {
         <ul className={styles.list}>
           {numbers.map((stat) => (
             <li key={stat.label} className={styles.item}>
-              <i className={styles.dot} aria-hidden="true" />
               <span className={styles.value}>{stat.value}</span>
               <span className={styles.label}>{stat.label}</span>
             </li>
