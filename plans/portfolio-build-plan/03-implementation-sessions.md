@@ -1,0 +1,456 @@
+# Implementation Sessions
+
+**Plan:** Portfolio build (React, Vite, TypeScript)
+**File:** 03-implementation-sessions
+**Created:** 2026-11-30
+
+---
+
+## Reference
+
+- One session per chat. Work only the earliest session with an unchecked item, and only if none of its items are ticked.
+- The agent verifies every item by automation and ticks it only after the check passes. Items needing Kishan (real accounts, deployed writes, visual judgment) are marked **(Kishan)** and come with exact steps.
+- Paths are relative to the single repo root `/Users/owts/Documents/porfolio/kishan-portfolio/`. The handoff files (`CLAUDE.md`, `README.md`, `docs/`, `design-reference/`, `public/screens/`) already live there and are never overwritten; the app is scaffolded around them.
+- Browser checks use Playwright installed in the session scratchpad (never in the repo), at widths 1440, 810 and 390, screenshots saved to the scratchpad.
+- Never write to a deployed server or database. Pushes, deploys and DNS changes are only done in Sessions 10 and 11 after explicit confirmation.
+- Copy rules: only facts from `docs/content.md`, no em dashes, no emojis, no phone number.
+
+---
+
+## Session 1: Scaffold, tokens, fonts, shell, local git
+
+**Goal:** A running Vite React TypeScript app with design tokens, self-hosted fonts, the 16 screenshots and a first local commit under the correct identity.
+**Files changed:**
+- `package.json`, `vite.config.ts`, `tsconfig*.json`, `eslint.config.js`, `index.html`
+- `.gitignore`, `.gitattributes`
+- `src/main.tsx`, `src/App.tsx`, `src/styles/{tokens,base,fonts}.css`
+
+### Changes
+
+1. `git init -b main` in the new folder, then set repo-local `user.name kishanhirani` and `user.email kishanhirani79@gmail.com` before any commit.
+2. Scaffold Vite + React + TypeScript (strict). Add ESLint and a `typecheck` script. Keep dependencies to react, react-dom and the two `@fontsource-variable` packages.
+3. `.gitignore` per `docs/deploy.md` (`node_modules`, `dist`, `.env*`, `.wrangler`, `.DS_Store`).
+4. `tokens.css`: colors (daylight, ink, white, cobalt, aqua, magenta, tangerine, green, yellow), radii (32, 16, pill), type scale for desktop, tablet and phone, layout vars (`--rx`, `--off`, `--pl`, `--pr`, `--lw`) per breakpoint, spacing.
+5. `fonts.css`: Plus Jakarta Sans and Instrument Sans, Latin subset, `font-display: swap`.
+6. `base.css`: reset, focus ring (3px, 4px offset), `scroll-margin-top`, reduced motion baseline, 1200px content wrapper.
+7. Keep the 16 existing JPGs in `public/screens/` exactly as they are (Vite serves `public/` as is).
+8. `App.tsx` renders an empty page shell with `<main>` and a visible token swatch placeholder removed before commit.
+9. The first commit includes the handoff files, `plans/` and the scaffold, all in this one folder.
+
+### How the agent verifies
+
+- Run `git -C . log -1 --format=%an,%ae` and `git config --local --list`.
+- Run `npm run typecheck`, `npm run lint`, `npm run build`.
+- Start `npm run dev` on a free port, load it with Playwright, read computed styles and fonts, then stop the server.
+- Record `shasum` of `public/screens`, `docs/` and `design-reference/` before scaffolding and compare after.
+
+### Verification
+
+**Git identity**
+- [ ] Last commit author is `kishanhirani <kishanhirani79@gmail.com>` and no other identity appears in `git log`
+- [ ] No remote is configured yet (`git remote -v` prints nothing)
+
+**Tooling**
+- [ ] `npm run typecheck`, `npm run lint` and `npm run build` all exit 0
+- [ ] `package.json` dependencies contain only react, react-dom and the two fontsource packages (plus dev tooling)
+
+**Tokens and fonts**
+- [ ] `getComputedStyle(document.body).fontFamily` starts with Instrument Sans and an `h1` computes to Plus Jakarta Sans, both loaded from local files (no request to fonts.googleapis.com or fonts.gstatic.com)
+- [ ] All nine color tokens exist on `:root` with the exact hex values from `docs/design.md`
+
+**Assets and handoff files**
+- [ ] `public/screens/` has exactly the 16 expected filenames and nothing else
+- [ ] `docs/`, `design-reference/` and `public/screens/` are unchanged (same file count and checksums), and the existing `.gitignore`, `CLAUDE.md` and `README.md` were extended or kept, never replaced blindly
+
+---
+
+## Session 2: Typed content, shared components, lightbox
+
+**Goal:** All copy lives in typed data files and the reusable building blocks exist and are tested.
+**Files changed:**
+- `src/data/{content,projects,skills,nav}.ts`, `src/data/types.ts`
+- `src/components/{PhoneFrame,BrowserFrame,Badge,Button,Lightbox,Station}.tsx` and matching CSS modules
+- `src/hooks/useReducedMotion.ts`
+- `src/data/content.test.ts` (Vitest, dev dependency only)
+
+### Changes
+
+1. Model types: `Project` (id, name, colorToken, textOn, badge, builtFromScratch, lead, bullets or facts, captions, screens), `Skill`, `Experience`, `NavItem`.
+2. Fill data verbatim from `docs/content.md` for all twelve sections, including the AI walkthrough table and step states.
+3. `PhoneFrame`: 7px ink border (4px small), 34px radius, white outer ring, caption slot, explicit `width`/`height`, `loading` prop.
+4. `BrowserFrame`: ink top bar, three dots, pill tabs with `aria-pressed`, 1284:838 screen showing the full image from the top.
+5. `Lightbox`: native `<dialog>`, opens from any frame, Escape closes, focus returns to the trigger, arrows optional.
+6. `Button` (hover lift 3px, press returns, 3px focus ring) and `Badge`.
+7. `useReducedMotion` hook reading `prefers-reduced-motion`.
+8. Vitest tests: LVL UP and Calendar Budget never produce "built from scratch"; no em dash or emoji in any data string; email string and role match the doc.
+
+### How the agent verifies
+
+- `npm run test`, `npm run typecheck`, `npm run lint`.
+- A throwaway demo route (removed before commit) renders each component; Playwright presses Tab, Enter, Escape on the lightbox and checks focus.
+
+### Verification
+
+**`src/data/*`: content**
+- [ ] Vitest passes: no em dash, no emoji, no phone pattern in any data string
+- [ ] Vitest passes: `builtFromScratch` is true only for Map Ranking and Mamma Healthcare
+- [ ] Project facts, captions and badges match `content.md` exactly (spot-checked by test for every project)
+
+**`src/components/Lightbox.tsx`**
+- [ ] Opens on click, closes on Escape, and focus returns to the opener (Playwright)
+- [ ] Dialog has an accessible name and the image keeps its alt text
+
+**`PhoneFrame` and `BrowserFrame`**
+- [ ] Every rendered `img` has numeric `width` and `height` attributes
+- [ ] Browser tabs expose `aria-pressed` and switching changes the screen `src`
+
+---
+
+## Session 3: Navigation and hero
+
+**Goal:** Sticky nav and the hero with fanned phones, matching the design at 1440, 810 and 390.
+**Files changed:**
+- `src/components/{Nav,Hero}.tsx`, CSS modules
+- `src/App.tsx`
+
+### Changes
+
+1. Nav: 76px white sticky bar, name, six-item color legend with `aria-current`, "Email me" mailto button. Tablet shows color bars only (labels visually hidden but present). Phone shows name and button.
+2. Hero: left five columns (name 108px, role line in cobalt, lead, location, two buttons), right seven columns four fanned phones with rotation, color pill each, linking to project anchors, hover lift.
+3. Load motion: name settles (0.8s), phones drop (start 300ms, 140ms apart). Reduced motion shows final state.
+4. Phones sit below the intro on phone width. First four images are eager with fixed dimensions.
+5. The route start (terminus dot) is a placeholder static element here; the real line arrives in Session 6.
+
+### How the agent verifies
+
+- Playwright screenshots at 1440, 810, 390 compared side by side with a render of `design-reference/Main.dc.html` (reference only, opened from disk, never edited) and reviewed by the agent; measured values asserted (nav height 76, name font size 108, 104, 58).
+- `emulateMedia({ reducedMotion: 'reduce' })` check.
+
+### Verification
+
+**`Nav`**
+- [ ] Nav is 76px tall, sticky, and contains six legend links with text labels in the DOM at every width
+- [ ] At 810 only color bars show visually, at 390 the legend is hidden and the button remains; touch targets are at least 44px
+
+**`Hero`**
+- [ ] H1 computed font size is 108 at 1440, 104 at 810, 58 at 390
+- [ ] Four phone links point to `#ranking`, `#lvlup`, `#mamma`, `#budget` and have visible focus rings
+- [ ] With reduced motion on, phones and name are in their final position immediately
+
+---
+
+## Session 4: Numbers, ticker, four project panels
+
+**Goal:** The numbers strip, the two tech bands and all four project panels with stacking.
+**Files changed:**
+- `src/components/{Numbers,Ticker,ProjectPanel}.tsx`, per-project layout variants, CSS modules
+- `src/hooks/useStickyTop.ts`
+
+### Changes
+
+1. Numbers: title "The route so far", four stations on a cobalt line, 84px numbers (64 phone), 2x2 on smaller screens.
+2. Ticker: two angled bands (ink on white text, yellow with ink text) with opposite directions, 60s loops, pause on hover; reduced motion renders a static wrapped list. Duplicate items are `aria-hidden`.
+3. Four panels, each with its own composition: Map Ranking (browser frame with three tabs, three staggered phones, six facts), LVL UP (three phones left, text right), Mamma (title and text on top, four staggered phones), Calendar Budget (text and App Store and Google Play buttons left, three phones right).
+4. Panels stick at 76, 88, 100 and 112 and stack; tall panels scroll fully before pinning; no sticking at phone width. Phone width turns screenshot rows into snapping swipe strips (about 72% each).
+5. Every screenshot opens the lightbox. Captions as in `content.md`.
+
+### How the agent verifies
+
+- Playwright scroll tests: record each panel's `getBoundingClientRect().top` at several scroll offsets and assert pinning values and un-pinning on phone.
+- Screenshots at three widths. Link checks for store URLs (read-only HEAD, no writes).
+
+### Verification
+
+**`Numbers` and `Ticker`**
+- [ ] Four numbers and labels match `content.md`; 2x2 layout below 1100
+- [ ] Ticker animation duration is 60s, directions are opposite, hover pauses; reduced motion shows a static list with no duplicates
+
+**`ProjectPanel`**
+- [ ] Panels pin at 76, 88, 100, 112 px on desktop and are `position: relative` at 390
+- [ ] A panel taller than the viewport scrolls fully before pinning (asserted with a short viewport)
+- [ ] Map Ranking tabs switch between `web-checkin`, `web-heatmap`, `web-apps`; default is `web-checkin`
+- [ ] Calendar Budget store links use the exact URLs from `content.md` and open safely (`rel="noopener"`)
+- [ ] Phone screenshot rows are horizontal snap strips at 390
+
+---
+
+## Session 5: Remaining sections and contact
+
+**Goal:** Also made, AI and MCP, Native, Experience, Skills, How I work and Contact complete.
+**Files changed:**
+- `src/components/{AlsoMade,AiMcp,Native,Experience,Skills,HowIWork,Contact}.tsx`, CSS modules
+- `src/hooks/useWalkthrough.ts`
+
+### Changes
+
+1. Also made: two dashed outline boxes (E-Signatory, Jewellery Workshop).
+2. AI and MCP: facts left; three prompt pills (`aria-pressed`) and a four-station walkthrough lighting 600ms apart then showing the reply. First prompt starts completed. Label "Illustrative walkthrough, not a live connection." Step states Waiting, Working, Done; text "Working on it…" while running. Reduced motion completes at once.
+3. Native: exploded view with three slabs (JavaScript white, iOS ink, Android daylight), hard ink shadows, stepped right, vertical connectors.
+4. Experience: horizontal timeline, vertical on phone.
+5. Skills: map legend rows with a color line, group name and outlined chips; no percentage bars.
+6. How I work: three white cards with thick colored top edges (cobalt, magenta, green).
+7. Contact: ink background, huge "Next stop: your product", large white pill email button, small location line.
+
+### How the agent verifies
+
+- Playwright interaction tests for the walkthrough timing (step states at 0, 600, 1200 ms, reply after the last step) and reduced motion.
+- Text-equality checks against `content.md`; grep for em dashes and emojis in `src/`.
+
+### Verification
+
+**`AiMcp`**
+- [ ] Clicking each prompt runs four steps 600ms apart, then shows the matching reply from `content.md`
+- [ ] The disclaimer text is visible and exact
+- [ ] Reduced motion shows all steps Done and the reply immediately
+
+**`Native`, `Experience`, `Skills`, `HowIWork`**
+- [ ] Copy matches `content.md`; no percentage bars exist; Skills groups use cobalt, green, magenta, tangerine
+- [ ] Experience is a horizontal timeline at 1440 and vertical at 390
+
+**`Contact`**
+- [ ] Button href is `mailto:kishanhirani79@gmail.com`, the page contains no phone number, and the location line is exact
+
+---
+
+## Session 6: Route line engine, scroll dot, scroll-spy, deep links
+
+**Goal:** One continuous SVG route line replaces the placeholder rails, with scroll-spy and shareable hash links.
+**Files changed:**
+- `src/components/RouteLine.tsx`, `src/hooks/{useRouteGeometry,useScrollSpy}.ts`
+- Section components (station anchors), `src/styles/route.css`
+
+### Changes
+
+1. Measure each section's station position and the section boundaries with `ResizeObserver`, re-measure on font load and resize.
+2. Build one SVG path: terminus dot at the hero right, runs left, rounds the corner, goes down the left rail, bends 45 degrees (24px shift, straight on phone) at each section, changes color per section, turns right into the contact button. Casing is a white stroke 5px wider than the line (3px phone); width 12px (8 phone).
+3. Draw with scroll using `stroke-dashoffset`; initial page-load draw (1.1s) for the start line; reduced motion shows the line fully drawn.
+4. Scroll dot sits at mid-screen on the line; station dots are 34px white circles with a 7px ink border and a 1s pulse on hover.
+5. Scroll-spy (`IntersectionObserver`) sets `aria-current` on the matching legend item and updates the hash without scroll jumps (`history.replaceState`). Landing on `/#budget` scrolls to the right place.
+6. Fallback: if measurement throws, render static colored segments so nothing looks broken.
+
+### How the agent verifies
+
+- Playwright at 1440, 810, 390: screenshots at the top, each station and the footer; geometry asserts that the path's x positions equal 48, 28, 14 and that color changes land inside each section's bounds.
+- Navigate directly to each hash and assert the active legend item and scroll position.
+- Performance trace: no layout reads in the scroll handler (checked by reading the code and by a long task count).
+
+### Verification
+
+**`RouteLine`**
+- [ ] One SVG path exists and its x offsets are 48, 28 and 14 at the three widths
+- [ ] Line color at each station equals its section color token
+- [ ] Reduced motion shows the line complete and the scroll dot static
+- [ ] The line ends at the contact button on every width
+
+**`useScrollSpy`**
+- [ ] Scrolling to each project sets `aria-current` on exactly one legend item matching it
+- [ ] Opening `/#mamma` directly lands on the Mamma panel with correct offset below the nav
+
+---
+
+## Session 7: Motion polish, responsive and accessibility pass
+
+**Goal:** Behaviour matches `motion-and-states.md` and the page passes the "done" bar for responsive and accessibility.
+**Files changed:**
+- CSS modules and components as needed for fixes
+- `src/styles/base.css`
+
+### Changes
+
+1. Run the full motion table against the build and fix mismatches (load moment, hero hover, station pulse, tab switch, ticker, AI).
+2. Visual review at 1440, 810, 390 against the handoff; fix layout problems and record each in the session notes.
+3. Keyboard pass: tab order, skip link, visible focus on every interactive element, no focus traps.
+4. Contrast pass for every color pairing (text on cobalt, aqua, magenta, tangerine, green, yellow, ink, daylight) against WCAG AA.
+5. Check that color is never the only signal (legend labels, pressed states, station states).
+6. Add `lang`, landmark roles, heading order, `alt` text from the design reference.
+
+### How the agent verifies
+
+- Playwright keyboard walk and axe-core run (scratchpad install) at three widths.
+- A contrast table computed from token hex values.
+- Side by side screenshots reviewed by the agent; remaining visual judgment questions are listed for Kishan.
+
+### Verification
+
+**Accessibility**
+- [ ] axe-core reports zero serious or critical violations at 1440, 810 and 390
+- [ ] Every interactive element is reachable by Tab and shows a visible focus ring
+- [ ] Every text and background pair passes WCAG AA (4.5:1, or 3:1 for 24px and larger text)
+
+**Responsive**
+- [ ] No horizontal page scroll at 1440, 810, 390 (and 320)
+- [ ] Touch targets are at least 44px on all buttons, tabs, legend items and links
+
+**Motion**
+- [ ] Each row of the motion table has a passing automated or screenshot check noted in the session notes
+- [ ] Reduced motion run shows every section complete and no running animations (`document.getAnimations().length === 0` after load)
+
+**(Kishan)** Visual judgment
+- [ ] Kishan looks at the three screenshot sets and confirms the look is right, or lists changes (changes are added to this session as new items)
+
+---
+
+## Session 8: Dark mode
+
+**Goal:** An optional ink theme for the neutral surfaces, without changing the six line colors.
+**Files changed:**
+- `src/styles/tokens.css`, `src/components/ThemeToggle.tsx`, `index.html` (pre-paint script)
+- Component CSS for any hard-coded neutral colors
+
+### Changes
+
+1. Add surface tokens (`--surface-page`, `--surface-card`, `--text`, `--text-muted`) with light and dark values; route all neutral colors through them.
+2. Dark values: page ink-based, cards a lifted ink, text near white. Line colors and their text colors stay fixed.
+3. Toggle in the nav (accessible name, `aria-pressed`, 44px). Default follows `prefers-color-scheme`; the choice is stored in `localStorage` inside try/catch.
+4. Pre-paint inline script sets `data-theme` before first paint to avoid a flash.
+5. Screenshot frames keep their white outer ring so phones still read on dark.
+6. Route line casing switches to match the page surface so it reads on any background.
+
+### How the agent verifies
+
+- Playwright with `colorScheme: 'dark'` and `'light'` screenshots at three widths; axe contrast scan in both themes.
+- Toggle test, storage-blocked test (throwing `localStorage`), no-flash check (first paint background).
+
+### Verification
+
+**Theme**
+- [ ] Toggling changes `data-theme`, persists after reload, and still works when `localStorage` throws
+- [ ] First paint uses the right theme (no flash) in both OS settings
+- [ ] The six line colors compute to the same values in both themes
+
+**Contrast**
+- [ ] axe reports zero contrast violations in dark and light at three widths
+- [ ] Route line casing remains visible on both surfaces (screenshot pixel check)
+
+---
+
+## Session 9: SEO, metadata, 404, headers, Cloudflare config, Lighthouse
+
+**Goal:** The site is shippable: metadata, assets, config and scores.
+**Files changed:**
+- `index.html`, `public/{favicon.svg,og.png,robots.txt,sitemap.xml,404.html,_headers}`
+- `wrangler.jsonc`, `package.json` scripts
+
+### Changes
+
+1. Title, description, canonical, Open Graph and Twitter tags, theme color. No phone number anywhere. Social share image built from approved assets only.
+2. Favicon (SVG route dot), `robots.txt`, `sitemap.xml`, a styled 404 page.
+3. `public/_headers`: security headers and long caching for hashed assets.
+4. Read the current Cloudflare Workers static assets docs first, then write `wrangler.jsonc` (assets directory `./dist`, 404 handling). Domain placeholders are left until Session 11.
+5. Lighthouse mobile tuning: image dimensions, lazy loading, font preload, no render-blocking, no unused JS.
+6. Run secret and copy scans.
+
+### How the agent verifies
+
+- `npm run build`, then serve `dist` locally and run Lighthouse mobile (scratchpad) for performance, accessibility, best practices and SEO.
+- `grep` scans for phone patterns, token patterns, em dashes and emojis across `src/`, `public/`, `index.html`.
+- `npx wrangler deploy --dry-run` (no deploy, no login).
+
+### Verification
+
+**Scores**
+- [ ] Lighthouse mobile is 95 or higher for performance, accessibility, best practices and SEO (reports saved to the scratchpad)
+- [ ] CLS is 0.02 or lower and no image lacks dimensions
+
+**Files**
+- [ ] `robots.txt`, `sitemap.xml`, favicon, og image and 404 page exist in `dist/` after build
+- [ ] `wrangler deploy --dry-run` succeeds with the assets config
+
+**Safety scans**
+- [ ] Zero matches for phone numbers, tokens and keys in tracked files
+- [ ] Zero em dashes or emojis in copy
+
+---
+
+## Session 10: Create the GitHub repo and push
+
+**Goal:** Private `kishanhirani/kishan-portfolio` exists with the full history on `main`.
+**Files changed:**
+- None in source. Git remote configuration only.
+
+### Changes
+
+1. Ask Kishan to confirm the first push and the repo name and visibility (private) before anything is created or pushed.
+2. Kishan creates the empty private repo `kishan-portfolio` while signed in as `kishanhirani` in the GitHub web UI (or the agent uses a scratchpad `gh` if Kishan prefers; no token is saved in the repo).
+3. Add remote `git@github-kishanhirani:kishanhirani/kishan-portfolio.git` and push `main`.
+4. Confirm local `user.name` and `user.email` are still `kishanhirani` before pushing.
+
+### How the agent verifies
+
+- `ssh -T git@github-kishanhirani` greets `kishanhirani`.
+- After push: `git ls-remote origin` shows `refs/heads/main` equal to local `HEAD`.
+- `git log --format=%an,%ae | sort -u` shows only the kishanhirani identity.
+
+### Verification
+
+**Identity and remote**
+- [ ] SSH alias authenticates as `kishanhirani`
+- [ ] `origin` URL uses `github-kishanhirani` and the owner is `kishanhirani`
+
+**Push**
+- [ ] Remote `main` SHA equals local `HEAD`
+- [ ] Every commit author in history is `kishanhirani`
+- [ ] **(Kishan)** Opening `https://github.com/kishanhirani/kishan-portfolio` while signed in shows the repo as Private with the files
+
+---
+
+## Session 11: Cloudflare, domain and pre-launch checklist
+
+**Goal:** The site is live over HTTPS on the custom domain after Kishan's answers to the pre-launch questions.
+**Files changed:**
+- `wrangler.jsonc` (domain), possibly `public/screens/*` if Kishan approves swapped screenshots
+
+### Changes
+
+1. One step at a time, waiting for confirmation: Cloudflare account, free plan, connect the GitHub repo to a Workers build (build command `npm run build`, output `dist`). Read the current Cloudflare docs before each dashboard step.
+2. Ask before the first deploy. Verify the `workers.dev` preview.
+3. Domain: Kishan lists current Hostinger DNS records (especially MX); confirm copied to Cloudflare; ask before changing nameservers; attach the Custom Domain to the Worker; redirect `www`; HTTPS only.
+4. Pre-launch questions for Kishan (do not decide): client permission for agency name, street address and "Denver" in screenshots; test data visible ("Test user", "23, Check, Check", transactions "10" and "231") and whether to swap in cleaner screenshots; permission to describe each project; WhatsApp bot has no screenshot. Record each answer.
+5. Final HTTPS and header checks.
+
+### How the agent verifies
+
+- `curl -sI` on the `workers.dev` URL and on the custom domain (read-only) for status, HTTPS redirect, headers.
+- Lighthouse on the live URL.
+- DNS read-only lookup of MX and NS records.
+
+### Verification
+
+**Deploy**
+- [ ] **(Kishan)** Confirms the Cloudflare free plan is selected and no payment method was added
+- [ ] `workers.dev` URL returns 200 and matches the local build
+- [ ] A push to `main` triggers a build that succeeds
+
+**Domain**
+- [ ] **(Kishan)** Confirms existing DNS records (including MX) were copied before nameservers changed
+- [ ] The custom domain returns 200 over HTTPS, `http://` redirects to HTTPS and `www` redirects to the main domain
+- [ ] Live Lighthouse mobile is 95 or higher in all four categories
+
+**Pre-launch**
+- [ ] **(Kishan)** Each of the four pre-launch questions has a recorded answer in `CHANGES.md`, and any approved screenshot swaps are done
+
+---
+
+## Session 12: Documentation
+
+**Goal:** Record what was built and how to maintain it.
+**Files changed:**
+- `plans/portfolio-build-plan/CHANGES.md` (no formal docs system exists in this project)
+- `README.md`
+
+### Changes
+
+1. `CHANGES.md`: what changed and why, every file group, config keys (`wrangler.jsonc`), public interfaces (data file shapes), pre-launch answers, follow-ups.
+2. `README.md`: scripts, how to edit content in `src/data/`, how to add a screenshot, how deploys work, git identity note for this folder.
+3. Commit with a conventional message under the kishanhirani identity and push (this session's push is covered by the earlier approval only if Kishan confirms again).
+
+### How the agent verifies
+
+- Markdown scans for em dashes and emojis, link check on README paths, `npm run build` still passes from a clean clone of the repo.
+
+### Verification
+
+**`CHANGES.md` and `README.md`**
+- [ ] Both files exist, contain no em dashes or emojis, and every path they mention exists
+- [ ] A fresh clone installs and builds with the README steps (`npm ci && npm run build` exits 0)
+- [ ] The final commit is authored by `kishanhirani` and `origin/main` equals local `HEAD`

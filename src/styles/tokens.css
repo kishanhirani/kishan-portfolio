@@ -1,0 +1,73 @@
+:root {
+  --daylight: #f4f7ff;
+  --ink: #101442;
+  --white: #ffffff;
+  --cobalt: #2e46f5;
+  --aqua: #00c2e0;
+  --magenta: #d6196f;
+  --tangerine: #ff8a1f;
+  --green: #18c97e;
+  --yellow: #ffc800;
+
+  --radius-panel: 32px;
+  --radius-card: 16px;
+  --radius-pill: 999px;
+
+  --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: 'Instrument Sans', system-ui, sans-serif;
+
+  --fs-hero: 108px;
+  --fs-section: 54px;
+  --fs-card: 40px;
+  --fs-number: 84px;
+  --fs-lead: 21px;
+  --fs-body: 17px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  --nav-h: 76px;
+  --content-w: 1200px;
+  --gap: 24px;
+
+  --rx: 48px;
+  --off: 24px;
+  --pl: 120px;
+  --pr: 120px;
+  --lw: 12px;
+  --casing: 5px;
+}
+
+@media (max-width: 1099px) {
+  :root {
+    --fs-hero: 104px;
+    --fs-section: 46px;
+    --rx: 28px;
+    --pl: 56px;
+    --pr: 40px;
+  }
+}
+
+@media (max-width: 599px) {
+  :root {
+    --fs-hero: 58px;
+    --fs-section: 34px;
+    --fs-card: 28px;
+    --fs-number: 64px;
+    --fs-lead: 18px;
+    --fs-body: 16px;
+    --rx: 14px;
+    --off: 0px;
+    --pl: 32px;
+    --pr: 16px;
+    --lw: 8px;
+    --casing: 3px;
+  }
+}
