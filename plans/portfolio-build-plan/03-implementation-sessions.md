@@ -149,7 +149,7 @@
 - [x] `dev` contains Sessions 1 and 2 (`1b36e4a` is an ancestor of `dev`) and is the checked-out branch after the session
 - [x] `ssh -T git@github-kishanhirani` greets `kishanhirani`, and `origin` uses `github-kishanhirani` with owner `kishanhirani`
 - [x] `git ls-remote origin` shows `refs/heads/main` equal to local `main` and `refs/heads/dev` equal to local `dev`, and every commit author is `kishanhirani`
-- [ ] **(Kishan)** `https://github.com/kishanhirani/kishan-portfolio` opened while signed in as `kishanhirani` shows the repo as Public, and no `hiren-07` repo was created
+- [x] **(Kishan)** `https://github.com/kishanhirani/kishan-portfolio` opened while signed in as `kishanhirani` shows the repo as Public, and no `hiren-07` repo was created (Kishan confirmed with a screenshot: Public, 2 branches, files present)
 - [ ] **(Kishan)** The Cloudflare Pages project accepts the reported preset, build command, output directory and Node version and builds `main` successfully
 
 ### Session notes (2026-11-30)
