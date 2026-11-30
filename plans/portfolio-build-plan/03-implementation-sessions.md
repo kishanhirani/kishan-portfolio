@@ -189,13 +189,29 @@
 ### Verification
 
 **`Nav`**
-- [ ] Nav is 76px tall, sticky, and contains six legend links with text labels in the DOM at every width
-- [ ] At 810 only color bars show visually, at 390 the legend is hidden and the button remains; touch targets are at least 44px
+- [x] Nav is 76px tall, sticky, and contains six legend links with text labels in the DOM at every width
+- [x] At 810 only the color dots show visually, at 390 the legend is hidden and the button remains; touch targets are at least 44px
 
 **`Hero`**
-- [ ] H1 computed font size is 108 at 1440, 104 at 810, 58 at 390
-- [ ] Four phone links point to `#ranking`, `#lvlup`, `#mamma`, `#budget` and have visible focus rings
-- [ ] With reduced motion on, phones and name are in their final position immediately
+- [x] H1 computed font size is 108 at 1440, 104 at 810, 58 at 390
+- [x] Four phone links point to `#ranking`, `#lvlup`, `#mamma`, `#budget` and have visible focus rings
+- [x] With reduced motion on, phones and name are in their final position immediately
+
+**Fix-forward (2026-11-30, Kishan's request: write full names)**
+- [x] Hero pills read "Map Ranking", "LVL UP", "Mamma Healthcare", "Calendar Budget" and stay inside their phone column without overflow at 1440, 810 and 390
+- [x] Nav legend labels read "Map Ranking", "LVL UP", "Mamma Healthcare", "Calendar Budget", "AI and MCP", "Native work" and the nav row does not overflow at any width from 320 to 1920
+- [x] Fix-forward (Kishan: legend looked uneven and not good, open to a radical change): the legend is redesigned as station dots plus full names. From 1360 each link is one line with equal gaps and aligned dots, and from 1400 the legend is centred on the page; from 680 to 1359 only the dots show, on equal 44px cells, with the name in a hover tooltip and in the DOM; below 680 the legend is hidden; no horizontal overflow at 17 widths from 320 to 1920
+
+### Session notes (2026-11-30)
+
+- Files: new `Nav.tsx`, `Nav.module.css`, `Hero.tsx`, `Hero.module.css`; edited `App.tsx` (wraps the page in `LightboxProvider`, which `PhoneFrame` requires), `tokens.css`, `PhoneFrame.module.css`, `Badge.module.css`, `data/nav.ts`, `data/projects.ts`.
+- `tokens.css`: tablet `--pl`/`--pr` changed from 56/40 to 80/32 and phone from 32/16 to 40/16 to match `design-reference/Main.dc.html`, which wins over the docs.
+- `PhoneFrame` and `Badge` now read optional CSS variables (`--phone-border`, `--phone-radius`, `--badge-pad`, `--badge-size`, `--badge-wrap`, `--badge-max`) so the hero can use the compact phone sizes without extra props.
+- The design reference cannot be opened directly (it needs a design-tool runtime that is not in the repo). The check used a static render of its nav and hero CSS and markup served from the dev origin; 1440 and 810 match within 1 to 3 px for the h1, lead, buttons, phones and terminus dot, and 390 matches except where the pills were intentionally changed.
+- The route start is only the terminus dot here, as planned; the line itself arrives in Session 6.
+- Nav redesign after Kishan's feedback (the first version had colour bars with labels that wrapped to two lines, which looked ragged): each legend link is now a coloured station dot (14px, 2px ink border, like the route stations) followed by the full name on one line, with equal gaps. The current item gets a light pill background, a bolder label (width is reserved so nothing shifts) and a 1.35x dot. From 1400 the nav is a three column grid so the legend is centred on the page; from 1360 to 1399 it sits between the name and the button. Below 1360 the names do not fit beside the name and button, so only the dots show (44px cells, name in the hover tooltip and the DOM), and below 680 the legend is hidden because even the dots do not fit at 600 to 679 (the reference hid it below 600). This moves the "labels visible" breakpoint from 1100 to 1360, a deliberate deviation from the reference.
+- Hero pills now use full names; on phone width they wrap to two lines and are narrowed 14px so neighbouring pills keep a gap.
+- Checks run: `npm run typecheck`, `lint`, `test` (36 passed) and `build` all exit 0; a Playwright suite of 80 assertions at 1440, 810 and 390 passed; a nav fit script passed at 18 widths from 320 to 1920 (equal gaps, aligned dots, one line, centring, 44px targets, no overflow); scans for em dashes, emojis and phone-like numbers in `src/` found none.
 
 ---
 
@@ -250,6 +266,13 @@
 5. Skills: map legend rows with a color line, group name and outlined chips; no percentage bars.
 6. How I work: three white cards with thick colored top edges (cobalt, magenta, green).
 7. Contact: ink background, huge "Next stop: your product", large white pill email button, small location line.
+8. Added 2026-11-30 at Kishan's request: more ways to get in touch, shown as a row of contact links under the email button, with copy typed in `src/data/content.ts`:
+   - GitHub: `https://github.com/kishanhirani`, opens in a new tab with `rel="noopener noreferrer"`.
+   - LinkedIn: `https://www.linkedin.com/in/kishan-hirani-8a9b78334` (given by Kishan on 2026-11-30), opens in a new tab with `rel="noopener noreferrer"`.
+   - Discord: Discord has no public profile link by username, so show the handle `nemetonxd` as text with a "Copy" button (clipboard, with a select-text fallback). No link.
+   - WhatsApp: a `wa.me` link needs the phone number in the page, which `CLAUDE.md` forbids ("No phone number anywhere, including metadata"). Kishan gave the number in chat on 2026-11-30; it is deliberately not written in the repo until he confirms the rule may be relaxed for this one link. If he declines, drop WhatsApp.
+   - Every link has a visible text label (colour is never the only signal), a 44px target, a visible focus ring and an accessible name. The `docs/content.md` rule "only facts from content.md" is relaxed for these handles because Kishan supplied them directly. Add them to `docs/content.md` in the same session so the doc stays the source of truth.
+   - Update the phone-number test in `src/data/content.test.ts` so it allows exactly the one approved WhatsApp pattern and nothing else (if approved).
 
 ### How the agent verifies
 
@@ -268,7 +291,14 @@
 - [ ] Experience is a horizontal timeline at 1440 and vertical at 390
 
 **`Contact`**
-- [ ] Button href is `mailto:kishanhirani79@gmail.com`, the page contains no phone number, and the location line is exact
+- [ ] Button href is `mailto:kishanhirani79@gmail.com`, and the location line is exact
+- [ ] The page contains no phone number, except the single WhatsApp `wa.me` link if Kishan approved it (checked by a scan that allows exactly that one pattern); if he declined, the scan finds none
+- [ ] **(Kishan)** Decides whether the no-phone-number rule may be relaxed for one WhatsApp link; the answer is written to `CHANGES.md`
+- [ ] GitHub link `href` equals `https://github.com/kishanhirani`, has `target="_blank"` and `rel="noopener noreferrer"`, and a read-only HEAD request returns 200
+- [ ] LinkedIn link `href` equals `https://www.linkedin.com/in/kishan-hirani-8a9b78334`, has `target="_blank"` and `rel="noopener noreferrer"` (LinkedIn blocks bots, so a HEAD check is not used)
+- [ ] **(Kishan)** Opens the LinkedIn link from the deployed or local page and confirms it lands on his own profile
+- [ ] Discord shows the handle `nemetonxd` as plain text with a working Copy button (Playwright reads the clipboard after a click) and no link
+- [ ] Every contact link has a visible text label, a height of at least 44px and a visible focus ring, and the row wraps without horizontal scroll at 1440, 810, 390 and 320
 
 ---
 

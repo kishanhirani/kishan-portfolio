@@ -1,10 +1,14 @@
+import { Hero } from './components/Hero.tsx'
+import { LightboxProvider } from './components/Lightbox.tsx'
+import { Nav } from './components/Nav.tsx'
+
 export default function App() {
   return (
-    <main>
-      <div className="content">
-        <h1>Kishan Hirani</h1>
-        <p>Full-Stack Mobile Developer</p>
-      </div>
-    </main>
+    <LightboxProvider>
+      <Nav />
+      <main>
+        <Hero />
+      </main>
+    </LightboxProvider>
   )
 }

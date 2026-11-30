@@ -50,8 +50,8 @@
     --fs-hero: 104px;
     --fs-section: 46px;
     --rx: 28px;
-    --pl: 56px;
-    --pr: 40px;
+    --pl: 80px;
+    --pr: 32px;
   }
 }
 
@@ -65,7 +65,7 @@
     --fs-body: 16px;
     --rx: 14px;
     --off: 0px;
-    --pl: 32px;
+    --pl: 40px;
     --pr: 16px;
     --lw: 8px;
     --casing: 3px;

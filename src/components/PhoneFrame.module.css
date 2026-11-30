@@ -9,8 +9,8 @@
   display: block;
   width: 100%;
   padding: 0;
-  border: 7px solid var(--ink);
-  border-radius: 34px;
+  border: var(--phone-border, 7px) solid var(--ink);
+  border-radius: var(--phone-radius, 34px);
   overflow: hidden;
   background: var(--ink);
   box-shadow: 0 0 0 2px var(--white);
@@ -18,7 +18,7 @@
 }
 
 .small {
-  border-width: 4px;
+  --phone-border: 4px;
 }
 
 .trigger {
@@ -35,11 +35,7 @@
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 27px;
-}
-
-.small .image {
-  border-radius: 30px;
+  border-radius: calc(var(--phone-radius, 34px) - var(--phone-border, 7px));
 }
 
 .caption {

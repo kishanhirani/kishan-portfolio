@@ -181,7 +181,7 @@ export const heroPhones: HeroPhone[] = [
   {
     projectId: 'mamma',
     href: '#mamma',
-    pill: 'Mamma',
+    pill: 'Mamma Healthcare',
     colorToken: 'magenta',
     textOn: 'white',
     screen: phoneScreen('mm-home', 'Mamma Healthcare app, appointments', 1237),
@@ -189,7 +189,7 @@ export const heroPhones: HeroPhone[] = [
   {
     projectId: 'budget',
     href: '#budget',
-    pill: 'Budget',
+    pill: 'Calendar Budget',
     colorToken: 'tangerine',
     textOn: 'ink',
     screen: phoneScreen('cb-calendar', 'Calendar Budget app, month view', 1298),
