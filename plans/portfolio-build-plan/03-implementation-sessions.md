@@ -12,7 +12,9 @@
 - The agent verifies every item by automation and ticks it only after the check passes. Items needing Kishan (real accounts, deployed writes, visual judgment) are marked **(Kishan)** and come with exact steps.
 - Paths are relative to the single repo root `/Users/owts/Documents/porfolio/kishan-portfolio/`. The handoff files (`CLAUDE.md`, `README.md`, `docs/`, `design-reference/`, `public/screens/`) already live there and are never overwritten; the app is scaffolded around them.
 - Browser checks use Playwright installed in the session scratchpad (never in the repo), at widths 1440, 810 and 390, screenshots saved to the scratchpad.
-- Never write to a deployed server or database. Pushes, deploys and DNS changes are only done in Sessions 10 and 11 after explicit confirmation.
+- Never write to a deployed server or database. The first push, deploys and DNS changes need explicit confirmation from Kishan.
+- Branch rule (added 2026-11-30 at Kishan's request): `main` is production and auto deploys to Cloudflare Pages. From Session 2B onward all work is committed on `dev`. Merging `dev` into `main` happens only when Kishan explicitly approves, never as part of a session by default.
+- Deploy target (added 2026-11-30): Cloudflare Pages on the free plan with the domain `kishanhirani.in`. This supersedes the Workers static assets target in `CLAUDE.md`, `docs/deploy.md` and Sessions 9 and 11 wherever they conflict.
 - Copy rules: only facts from `docs/content.md`, no em dashes, no emojis, no phone number.
 
 ---
@@ -83,7 +85,7 @@
 6. `Button` (hover lift 3px, press returns, 3px focus ring) and `Badge`.
 7. `useReducedMotion` hook reading `prefers-reduced-motion`.
 8. Vitest tests: LVL UP and Calendar Budget never produce "built from scratch"; no em dash or emoji in any data string; email string and role match the doc.
-9. Publish the repo as a **public** GitHub repository `kishanhirani/kishan-portfolio` under the `kishanhirani` account (not `hiren-07`; this supersedes the private visibility in Session 10). Ask Kishan to confirm the first push, repo name and public visibility before anything is created or pushed. Do not use the VS Code publish button, which is signed in as `hiren-07`; use the SSH alias `git@github-kishanhirani:kishanhirani/kishan-portfolio.git`.
+9. Moved to Session 2B: publishing the repo (public, under `kishanhirani`, SSH alias `git@github-kishanhirani:kishanhirani/kishan-portfolio.git`, never the VS Code publish button, which is signed in as `hiren-07`). Kishan asked on 2026-11-30 for `main` to hold only a "Coming soon" skeleton, so nothing was pushed from this session.
 
 ### How the agent verifies
 
@@ -105,10 +107,50 @@
 - [x] Every rendered `img` has numeric `width` and `height` attributes
 - [x] Browser tabs expose `aria-pressed` and switching changes the screen `src`
 
-**Public repo under kishanhirani**
+**Moved**
+- Public repo creation and push items now live in Session 2B. Session 2's own work is committed locally on `main` as `1b36e4a` and will be carried onto `dev` by Session 2B.
+
+---
+
+## Session 2B: Coming soon skeleton on main, dev branch, Cloudflare Pages settings
+
+**Added:** 2026-11-30, at Kishan's request, before Session 3. Takes over the repo items that were in Session 2.
+**Goal:** Public repo `kishanhirani/kishan-portfolio` exists. `main` holds only a buildable, fully static "Coming soon" page with Kishan's name that Cloudflare Pages (free plan) can deploy to `kishanhirani.in`. Everything else lives on `dev`.
+**Files changed:**
+- On `main` only: `src/App.tsx` (Coming soon page), `.nvmrc`, `package.json` (`engines`), `package-lock.json` (committed)
+- On `dev`: all existing work, `.nvmrc` carried over
+
+### Changes
+
+1. Read the current Cloudflare Pages docs first (Vite or React framework preset, build image Node versions, how Pages reads `.nvmrc` or `NODE_VERSION`). Record the exact preset name, build command, output directory and Node version.
+2. Create `dev` at the current local `HEAD` (Sessions 1 and 2, commit `1b36e4a`) so no work is lost.
+3. Make `main` the skeleton: a page with `<main>`, `<h1>Kishan Hirani</h1>` and "Coming soon", plus title and description metadata, no phone number, no emoji, no em dash. Keep the fonts and tokens only if they stay fully static and self-hosted. `public/screens/` must not be served from the skeleton build, because the client permission questions in `CLAUDE.md` are still open; decide how to keep them out of `dist/` on `main` and make sure a later merge of `dev` cannot silently delete them.
+4. Add `.nvmrc` with the pinned Node version (a major version supported by both the Pages build image and Vite 8) and an `engines` field to match. Commit `package-lock.json`.
+5. Run a secret and phone-number scan over tracked files.
+6. Ask Kishan to confirm the first push, repo name `kishan-portfolio` and **public** visibility. Then publish under `kishanhirani` using the SSH alias. No VS Code publish button. If `gh` is not available (it is not installed on this machine), Kishan creates the empty repo in the GitHub web UI while signed in as `kishanhirani`, and the agent only adds the remote and pushes.
+7. Push `main` (skeleton) and `dev`. Reply to Kishan with: repo URL, framework preset, build command, output directory and Node version.
+8. From here on, set the working branch to `dev` for every later session. Update Sessions 9, 10 and 11 notes below so they do not repeat repo creation or Workers config.
+
+### How the agent verifies
+
+- From a clean clone of the pushed `main` in the scratchpad: `npm ci && npm run build` exits 0 under the pinned Node version, and `dist/` is static (`index.html` plus assets, no server files).
+- Serve `dist/` locally, load it with Playwright, assert the h1 text and "Coming soon", then grep `dist/` for `screens`, phone patterns and secrets.
+- `ssh -T git@github-kishanhirani`, `git remote -v`, `git ls-remote origin`, `git log --format=%an,%ae | sort -u`.
+
+### Verification
+
+**Skeleton on `main`**
+- [ ] A clean clone of `main` runs `npm ci && npm run build` with exit 0 under the Node version in `.nvmrc`
+- [ ] `dist/index.html` renders an h1 "Kishan Hirani" and the text "Coming soon" (Playwright), with no console errors
+- [ ] `dist/` has no `screens/` directory, no server runtime files and no phone number or secret pattern
+- [ ] `.nvmrc` and `package-lock.json` are tracked on `main`
+
+**Branches and remote**
+- [ ] `dev` contains Sessions 1 and 2 (`1b36e4a` is an ancestor of `dev`) and is the checked-out branch after the session
 - [ ] `ssh -T git@github-kishanhirani` greets `kishanhirani`, and `origin` uses `github-kishanhirani` with owner `kishanhirani`
-- [ ] `git ls-remote origin` shows `refs/heads/main` equal to local `HEAD`, and every commit author is `kishanhirani`
-- [ ] **(Kishan)** `https://github.com/kishanhirani/kishan-portfolio` opened while signed in as `kishanhirani` shows the repo as Public with the files, and no `hiren-07` repo was created
+- [ ] `git ls-remote origin` shows `refs/heads/main` equal to local `main` and `refs/heads/dev` equal to local `dev`, and every commit author is `kishanhirani`
+- [ ] **(Kishan)** `https://github.com/kishanhirani/kishan-portfolio` opened while signed in as `kishanhirani` shows the repo as Public, and no `hiren-07` repo was created
+- [ ] **(Kishan)** The Cloudflare Pages project accepts the reported preset, build command, output directory and Node version and builds `main` successfully
 
 ---
 
@@ -332,6 +374,7 @@
 
 ## Session 9: SEO, metadata, 404, headers, Cloudflare config, Lighthouse
 
+**Note (2026-11-30):** The deploy target is Cloudflare Pages, so replace `wrangler.jsonc` and `wrangler deploy --dry-run` below with the Pages equivalent (`public/_headers`, `public/_redirects` or `404.html` handling, and a local `npm run build` plus static `dist/` check). Work happens on `dev`.
 **Goal:** The site is shippable: metadata, assets, config and scores.
 **Files changed:**
 - `index.html`, `public/{favicon.svg,og.png,robots.txt,sitemap.xml,404.html,_headers}`
@@ -370,7 +413,8 @@
 
 ## Session 10: Create the GitHub repo and push
 
-**Goal:** Private `kishanhirani/kishan-portfolio` exists with the full history on `main`.
+**Note (2026-11-30):** Repo creation and the first push moved to Session 2B (public repo, skeleton on `main`, work on `dev`). This session now only covers merging `dev` into `main`, and only after Kishan explicitly approves the merge. Ignore the private visibility and repo creation steps below.
+**Goal:** `dev` is merged into `main` with Kishan's approval and the full history is on `origin`.
 **Files changed:**
 - None in source. Git remote configuration only.
 
@@ -402,6 +446,7 @@
 
 ## Session 11: Cloudflare, domain and pre-launch checklist
 
+**Note (2026-11-30):** The target is Cloudflare Pages (free plan) for `kishanhirani.in`, connected to `main` with auto deploys; the Pages project is first connected in Session 2B. Read the current Pages docs before each dashboard step and ignore the Workers build and Custom Domain wording below where it conflicts.
 **Goal:** The site is live over HTTPS on the custom domain after Kishan's answers to the pre-launch questions.
 **Files changed:**
 - `wrangler.jsonc` (domain), possibly `public/screens/*` if Kishan approves swapped screenshots
