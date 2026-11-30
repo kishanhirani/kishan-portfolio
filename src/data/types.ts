@@ -106,3 +106,9 @@ export interface WorkCard {
   colorToken: LineColor
   text: string
 }
+
+export interface ContactLink {
+  id: 'github' | 'linkedin' | 'whatsapp'
+  label: string
+  href: string
+}

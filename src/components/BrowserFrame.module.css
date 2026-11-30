@@ -66,3 +66,14 @@
   object-fit: contain;
   object-position: top;
 }
+
+@media (max-width: 599px) {
+  .bar i {
+    display: none;
+  }
+
+  .tab {
+    padding: 0 12px;
+    font-size: 14px;
+  }
+}

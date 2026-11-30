@@ -1,0 +1,29 @@
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+  margin: var(--space-7) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  padding: var(--space-5);
+  border-top: 12px solid var(--ink);
+  border-radius: var(--radius-card);
+  background: var(--white);
+  font-size: var(--fs-lead);
+  line-height: 1.45;
+}
+
+@media (max-width: 1099px) {
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 599px) {
+  .card {
+    padding: var(--space-4);
+  }
+}

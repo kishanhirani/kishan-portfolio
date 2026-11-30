@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import contentMd from '../../docs/content.md?raw'
-import { ai, alsoMade, contact, experience, hero, howIWork, meta, native, numbers, ticker, walkthrough } from './content.ts'
+import { ai, alsoMade, alsoMadeTitle, contact, contactLinks, experience, hero, howIWork, meta, native, numbers, ticker, walkthrough } from './content.ts'
 import { navItems } from './nav.ts'
 import { heroPhones, projects } from './projects.ts'
 import { skills } from './skills.ts'
@@ -8,6 +8,8 @@ import { skills } from './skills.ts'
 const EM_DASH = new RegExp(String.fromCharCode(0x2014))
 const EMOJI = /\p{Extended_Pictographic}/u
 const PHONE = /(?:\+?\d[\s().-]?){9,}/
+const LONG_DIGITS = /\d{9,}/
+const APPROVED_WHATSAPP = 'https://wa.me/919408088399'
 
 function collectStrings(value: unknown, out: string[] = []): string[] {
   if (typeof value === 'string') out.push(value)
@@ -28,6 +30,7 @@ const allData = {
   experience,
   howIWork,
   contact,
+  contactLinks,
   projects,
   heroPhones,
   skills,
@@ -88,6 +91,11 @@ describe('copy hygiene', () => {
 
   it('has no phone number pattern in any data string', () => {
     expect(strings.filter((s) => PHONE.test(s))).toEqual([])
+  })
+
+  it('allows exactly one phone number, the approved WhatsApp link, plus the App Store id', () => {
+    const urls = collectStrings(allData).filter((s) => s.startsWith('http') && LONG_DIGITS.test(s))
+    expect(urls.sort()).toEqual([APPROVED_WHATSAPP, 'https://apps.apple.com/app/id1437594497'].sort())
   })
 })
 
@@ -151,7 +159,14 @@ describe('projects match content.md', () => {
   it('Map Ranking tabs match and default to web-checkin', () => {
     const ranking = projects[0]
     expect(ranking.webTabs?.map((t) => t.name).join(', ')).toBe(field(section('Map Ranking'), 'Tabs'))
-    expect(ranking.webTabs?.map((t) => t.id)).toEqual(['web-checkin', 'web-heatmap', 'web-apps'])
+    expect(ranking.webTabs?.map((t) => t.id)).toEqual([
+      'web-checkin',
+      'web-heatmap',
+      'web-apps',
+      'web-reviews',
+      'web-widgets',
+      'web-gallery',
+    ])
     expect(ranking.defaultWebTabId).toBe('web-checkin')
   })
 
@@ -194,6 +209,8 @@ describe('other sections match content.md', () => {
   })
 
   it('also made matches', () => {
+    expect(section('Also made').length).toBeGreaterThan(0)
+    expect(alsoMadeTitle).toBe('Also made')
     const lines = section('Also made').filter((l) => l.startsWith('- '))
     expect(alsoMade.map((a) => `- ${a.name}: ${a.description}`)).toEqual(lines)
   })
@@ -249,5 +266,18 @@ describe('other sections match content.md', () => {
     expect(contactLines).toContain(`- Button: ${contact.buttonLabel}`)
     expect(contactLines).toContain(`- Small: ${contact.location}`)
     expect(contentMd).toContain(`Title: "${contact.title}"`)
+  })
+
+  it('contact links match the documented, approved values', () => {
+    expect(contentMd).toContain('- GitHub: https://github.com/kishanhirani')
+    expect(contentMd).toContain('- LinkedIn: https://www.linkedin.com/in/kishan-hirani-8a9b78334')
+    expect(contentMd).toContain(`- WhatsApp: ${APPROVED_WHATSAPP}`)
+    expect(contentMd.toLowerCase()).not.toContain('discord')
+    expect(contactLinks.map((l) => [l.id, l.href])).toEqual([
+      ['github', 'https://github.com/kishanhirani'],
+      ['linkedin', 'https://www.linkedin.com/in/kishan-hirani-8a9b78334'],
+      ['whatsapp', APPROVED_WHATSAPP],
+    ])
+    expect(contactLinks.map((l) => l.id)).not.toContain('discord')
   })
 })

@@ -1,0 +1,48 @@
+.section {
+  padding: 96px var(--pr) 96px var(--pl);
+}
+
+.wrap {
+  max-width: var(--content-w);
+  margin-inline: auto;
+}
+
+.white {
+  background: var(--white);
+}
+
+.daylight {
+  background: var(--daylight);
+}
+
+.green {
+  background: var(--green);
+}
+
+.yellow {
+  background: var(--yellow);
+}
+
+.ink {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.ink :focus-visible {
+  outline-color: var(--white);
+}
+
+.title {
+  max-width: 14em;
+  font-size: var(--fs-section);
+}
+
+.titleCard {
+  font-size: var(--fs-card);
+}
+
+@media (max-width: 599px) {
+  .section {
+    padding-block: 80px 72px;
+  }
+}

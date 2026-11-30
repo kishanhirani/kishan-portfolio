@@ -1,5 +1,6 @@
 import type {
   AlsoMadeItem,
+  ContactLink,
   Experience,
   NativeSlab,
   NumberStat,
@@ -49,6 +50,8 @@ export const ticker: string[] = [
   'AWS',
   'Firebase',
 ]
+
+export const alsoMadeTitle = 'Also made'
 
 export const alsoMade: AlsoMadeItem[] = [
   { name: 'E-Signatory', description: 'An e-signature app.' },
@@ -133,7 +136,7 @@ export const howIWork = {
     },
     {
       colorToken: 'magenta',
-      text: 'Fortnightly client meetings: review modules, explain problems and options, turn technical trade-offs into business decisions.',
+      text: 'Client meetings twice a week: review modules, explain problems and options, turn technical trade-offs into business decisions.',
     },
     { colorToken: 'green', text: 'Fluent English, comfortable remote across time zones.' },
   ] satisfies WorkCard[],
@@ -144,3 +147,9 @@ export const contact = {
   buttonLabel: 'Email me, kishanhirani79@gmail.com',
   location: 'Rajkot, Gujarat, India. Remote worldwide.',
 }
+
+export const contactLinks: ContactLink[] = [
+  { id: 'github', label: 'GitHub', href: 'https://github.com/kishanhirani' },
+  { id: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/kishan-hirani-8a9b78334' },
+  { id: 'whatsapp', label: 'WhatsApp', href: 'https://wa.me/919408088399' },
+]

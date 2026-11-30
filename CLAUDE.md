@@ -45,7 +45,7 @@ For account, GitHub, Cloudflare and domain setup: give one step at a time and wa
 
 ## Rules
 - Use only the facts in `docs/content.md`. No invented metrics, testimonials, logos or awards.
-- No phone number anywhere, including metadata.
+- No phone number anywhere, including metadata, with one exception approved by Kishan on 2026-11-30: the single `https://wa.me/919408088399` WhatsApp link in the contact row. Kishan's own contact details may be public; the rule exists to keep client data private.
 - No em dashes and no emojis in the copy.
 - No stock photos, skill percentage bars, soft gradient washes, glassmorphism or black plus neon look.
 - Only use images from `public/screens/`. Never add raw, unmasked screenshots to the repo.

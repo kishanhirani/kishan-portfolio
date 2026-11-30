@@ -42,6 +42,31 @@ const rankingWebTabs: WebTab[] = [
       505,
     ),
   },
+  {
+    id: 'web-reviews',
+    name: 'Reviews',
+    screen: webScreen(
+      'web-reviews',
+      'Web dashboard: reviews overview with rating breakdown, AI summary and recommended actions',
+      1598,
+      841,
+    ),
+  },
+  {
+    id: 'web-widgets',
+    name: 'Widgets',
+    screen: webScreen('web-widgets', 'Web dashboard: list of embeddable map and review widgets', 1268, 527),
+  },
+  {
+    id: 'web-gallery',
+    name: 'Project gallery',
+    screen: webScreen(
+      'web-gallery',
+      'Web dashboard: project gallery widget editor with a live preview of project cards',
+      1627,
+      759,
+    ),
+  },
 ]
 
 export const projects: Project[] = [

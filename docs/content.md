@@ -29,7 +29,7 @@ Lead: Local SEO SaaS: rank heatmaps, reviews, social publishing, white label.
 - **CRM import:** Resumable jobs bringing past jobs and photos from ServiceTitan, Housecall Pro, Jobber and CompanyCam.
 - **Web:** React dashboard with map heatmaps, a white-label report builder and embeddable widgets.
 
-Tabs: New check-in, Rank heatmap, CRM apps
+Tabs: New check-in, Rank heatmap, CRM apps, Reviews, Widgets, Project gallery
 Captions: Check-ins, Add platforms, Settings
 
 ## LVL UP
@@ -99,9 +99,14 @@ Lead: An exploded view: JavaScript on top, the iOS and Android layers underneath
 
 ## How I work with people
 - Mentored junior developers and interns until they could build apps on their own.
-- Fortnightly client meetings: review modules, explain problems and options, turn technical trade-offs into business decisions.
+- Client meetings twice a week: review modules, explain problems and options, turn technical trade-offs into business decisions.
 - Fluent English, comfortable remote across time zones.
 
 ## Contact. Title: "Next stop: your product"
 - Button: Email me, kishanhirani79@gmail.com
 - Small: Rajkot, Gujarat, India. Remote worldwide.
+
+### More ways to get in touch (added 2026-11-30, supplied by Kishan; the no-phone-number rule is relaxed for the single WhatsApp link)
+- GitHub: https://github.com/kishanhirani
+- LinkedIn: https://www.linkedin.com/in/kishan-hirani-8a9b78334
+- WhatsApp: https://wa.me/919408088399

@@ -1,0 +1,95 @@
+.cols {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gap);
+  align-items: start;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  grid-column: 1 / span 5;
+  gap: 20px;
+}
+
+.lead {
+  max-width: 34em;
+  margin: 0;
+  font-size: var(--fs-lead);
+  line-height: 1.45;
+}
+
+.layers {
+  display: flex;
+  flex-direction: column;
+  grid-column: 6 / span 7;
+}
+
+.slab {
+  padding: 24px 28px;
+  border: 3px solid var(--ink);
+  border-radius: var(--radius-card);
+  box-shadow: 10px 10px 0 var(--ink);
+}
+
+.white {
+  background: var(--white);
+}
+
+.ink {
+  margin-left: 6%;
+  background: var(--ink);
+  color: var(--white);
+}
+
+.daylight {
+  margin-left: 12%;
+  background: var(--daylight);
+}
+
+.layer {
+  margin-bottom: var(--space-3);
+  font-size: 30px;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pipes {
+  display: flex;
+  justify-content: space-around;
+  height: 48px;
+}
+
+.pipes i {
+  width: 12px;
+  background: var(--ink);
+}
+
+@media (max-width: 1099px) {
+  .head,
+  .layers {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 599px) {
+  .slab {
+    padding: 20px;
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+
+  .layers {
+    padding-right: 6px;
+  }
+
+  .layer {
+    font-size: 26px;
+  }
+}
