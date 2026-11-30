@@ -547,6 +547,7 @@
 4. Contrast pass for every color pairing (text on cobalt, aqua, magenta, tangerine, green, yellow, ink, daylight) against WCAG AA.
 5. Check that color is never the only signal (legend labels, pressed states, station states).
 6. Add `lang`, landmark roles, heading order, `alt` text from the design reference.
+7. **Do this first** (Kishan, 2026-11-30, conflict intake from Session 6B's chat, found on a real Android phone at 1080x2400 on the live site): below 1100px the Numbers section hides the cobalt line (`.list::before`) but still shows the 46px ring dot above every number, so the rings float above "9+", "3", "15+" and "3" and read as extra zeros. Fix in `src/components/Numbers.tsx` and `Numbers.module.css`: the stat dots are only shown where the cobalt line is shown (1100px and wider). Below that the numbers stand alone with no ring, the 2 column grid, number size and spacing are kept, and the route line and its station dot at the section title are unchanged.
 
 ### How the agent verifies
 
@@ -561,6 +562,12 @@
 - [ ] axe-core reports zero serious or critical violations at 1440, 810 and 390
 - [ ] Every interactive element is reachable by Tab and shows a visible focus ring
 - [ ] Every text and background pair passes WCAG AA (4.5:1, or 3:1 for 24px and larger text)
+
+**Numbers stat dots (added 2026-11-30)**
+
+- [ ] At 1440 and 1100 the four stat dots are visible on the cobalt line; at 1099, 810, 390 and 320 no stat dot is rendered visible (`getComputedStyle(dot).display` is `none` or its box is 0) while the four numbers and labels are all visible
+- [ ] A screenshot of the Numbers section at 390 and 810 shows no ring above any number (pixel check on the area above each number for the ink ring colour), and the section has no horizontal scroll and no layout shift
+- [ ] **(Kishan)** Opens the live site on the phone again and confirms the rings above the numbers are gone, or lists what still looks wrong
 
 **Responsive**
 
