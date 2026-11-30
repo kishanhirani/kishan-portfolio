@@ -47,20 +47,20 @@
 ### Verification
 
 **Git identity**
-- [ ] Last commit author is `kishanhirani <kishanhirani79@gmail.com>` and no other identity appears in `git log`
-- [ ] No remote is configured yet (`git remote -v` prints nothing)
+- [x] Last commit author is `kishanhirani <kishanhirani79@gmail.com>` and no other identity appears in `git log`
+- [x] No remote is configured yet (`git remote -v` prints nothing)
 
 **Tooling**
-- [ ] `npm run typecheck`, `npm run lint` and `npm run build` all exit 0
-- [ ] `package.json` dependencies contain only react, react-dom and the two fontsource packages (plus dev tooling)
+- [x] `npm run typecheck`, `npm run lint` and `npm run build` all exit 0
+- [x] `package.json` dependencies contain only react, react-dom and the two fontsource packages (plus dev tooling)
 
 **Tokens and fonts**
-- [ ] `getComputedStyle(document.body).fontFamily` starts with Instrument Sans and an `h1` computes to Plus Jakarta Sans, both loaded from local files (no request to fonts.googleapis.com or fonts.gstatic.com)
-- [ ] All nine color tokens exist on `:root` with the exact hex values from `docs/design.md`
+- [x] `getComputedStyle(document.body).fontFamily` starts with Instrument Sans and an `h1` computes to Plus Jakarta Sans, both loaded from local files (no request to fonts.googleapis.com or fonts.gstatic.com)
+- [x] All nine color tokens exist on `:root` with the exact hex values from `docs/design.md`
 
 **Assets and handoff files**
-- [ ] `public/screens/` has exactly the 16 expected filenames and nothing else
-- [ ] `docs/`, `design-reference/` and `public/screens/` are unchanged (same file count and checksums), and the existing `.gitignore`, `CLAUDE.md` and `README.md` were extended or kept, never replaced blindly
+- [x] `public/screens/` has exactly the 16 expected filenames and nothing else
+- [x] `docs/`, `design-reference/` and `public/screens/` are unchanged (same file count and checksums), and the existing `.gitignore`, `CLAUDE.md` and `README.md` were extended or kept, never replaced blindly
 
 ---
 
